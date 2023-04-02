@@ -67,7 +67,9 @@ done
 
 Check their integrity by verifying their MD5 hash (digital fingerprint of the file)
 
-`head -1 metadata.tsv | awk 'BEGIN{FS=OFS="\t"}{for (i=1;i<=NF;i++){print $i, i}}' ### MD5 is column 46`
+```
+head -1 metadata.tsv | awk 'BEGIN{FS=OFS="\t"}{for (i=1;i<=NF;i++){print $i, i}}' ### MD5 is column 46
+```
 
 Check MD5 by doing:
 
@@ -75,37 +77,44 @@ Check MD5 by doing:
 
 `for file_type in bigBed; do ../bin/selectRows.sh <(cut -f1 analyses/"$file_type".*.ids.txt) metadata.tsv | cut -f1,46 > data/"$file_type".files/md5sum.txt; cat data/"$file_type".files/md5sum.txt | while read filename original_md5sum; do md5sum data/"$file_type".files/"$filename"."$file_type" | awk -v filename="$filename" -v original_md5sum="$original_md5sum" 'BEGIN{FS=" "; OFS="\t"}{print filename, original_md5sum, }'; done > tmp; mv tmp data/"$file_type".files/md5sum.txt;  awk '!=' data/"$file_type".files/md5sum.txt; done`
 
-`for file_type in bigBed; do`
+```
+for file_type in bigBed; do\
 
-  `# retrieve original MD5 hash from the metadata`
-  `../bin/selectRows.sh <(cut -f1 analyses/"$file_type".*.ids.txt) metadata.tsv | cut -f1,46 > data/"$file_type".files/md5sum.txt`
+  # retrieve original MD5 hash from the metadata
+  ../bin/selectRows.sh <(cut -f1 analyses/"$file_type".*.ids.txt) metadata.tsv | cut -f1,46 > data/"$file_type".files/md5sum.txt
 
-  `# compute MD5 hash on the downloaded files `
-  `cat data/"$file_type".files/md5sum.txt |`
-  `while read filename original_md5sum; do `
-    `md5sum data/"$file_type".files/"$filename"."$file_type" |`
-    `awk -v filename="$filename" -v original_md5sum="$original_md5sum" 'BEGIN{FS=" "; OFS="\t"}{print filename, original_md5sum, }' `
-  `done > tmp `
-  `mv tmp data/"$file_type".files/md5sum.txt`
+  # compute MD5 hash on the downloaded files
+  cat data/"$file_type".files/md5sum.txt |\
+  while read filename original_md5sum; do\
+    md5sum data/"$file_type".files/"$filename"."$file_type" |\
+    awk -v filename="$filename" -v original_md5sum="$original_md5sum" 'BEGIN{FS=" "; OFS="\t"}{print filename, original_md5sum, }' 
+  done > tmp\ 
+  mv tmp data/"$file_type".files/md5sum.txt
 
-  `# make sure there are no files for which original and computed MD5 hashes differ`
-  `awk '!=' data/"$file_type".files/md5sum.txt`
+  # make sure there are no files for which original and computed MD5 hashes differ
+  awk '!=' data/"$file_type".files/md5sum.txt
 
-`done`
+done
+```
 
 We can double-check the files to be sure are correct moving to the bigBed directory and doing
 
-`cat md5sum.txt`
+```
+cat md5sum.txt
+```
 
 And we will obtain:
 
+```
 ENCFF762IFP	f6a97407b6ba4697108e74451fb3eaf4	f6a97407b6ba4697108e74451fb3eaf4
 ENCFF287UHP	46f2ae76779da5be7de09b63d5c2ceb9	46f2ae76779da5be7de09b63d5c2ceb9
-
+```
 
 ######
 
-`mkdir annotation`
+```
+mkdir annotation
+```
 
 Annotation files needed (GENCODE annotation v24): 
 * gencode.v24.protein.coding.non.redundant.TSS.bed (list of promoters, [-2 kb, +2 Kb] from TSS, of protein-coding genes) 
@@ -113,41 +122,56 @@ Annotation files needed (GENCODE annotation v24):
 
 Instead of downloading them again we can make a copy from ChIP-seq/annotation and move to the folder ATAC-seq/annotation
 
-`cp /Users/scarbonell/Desktop/Epigenomics/epigenomics_uvic/ChIP-seq/annotation/{gencode.v24.protein.coding.non.redundant.TSS.bed,gencode.v24.protein.coding.gene.body.bed} /Users/scarbonell/Desktop/Epigenomics/epigenomics_uvic/ATAC-seq/annotation`
+```
+cp /Users/scarbonell/Desktop/Epigenomics/epigenomics_uvic/ChIP-seq/annotation/{gencode.v24.protein.coding.non.redundant.TSS.bed,gencode.v24.protein.coding.gene.body.bed} /Users/scarbonell/Desktop/Epigenomics/epigenomics_uvic/ATAC-seq/annotation
+```
 
 Convert bigBed files of ATAC-seq peaks to BED files with the bigBedToBed command
 
-`mkdir data/bed.files`
+```
+mkdir data/bed.files
+```
+And then using `bigBedToBed`:
 
-`cut -f1 analyses/bigBed.peaks.ids.txt |`
-`while read filename; do`
-  `bigBedToBed data/bigBed.files/"$filename".bigBed data/bed.files/"$filename".bed`
-`done`
+```
+cut -f1 analyses/bigBed.peaks.ids.txt |
+while read filename; do
+  bigBedToBed data/bigBed.files/"$filename".bigBed data/bed.files/"$filename".bed
+done
+```
 
 Now we have the files we can start addressing task questions:
 
-## 1 Report the number of peaks that intersect promoter regions
+## 1. Report the number of peaks that intersect promoter regions
 
 Retrieve peaks of ATAC-seq at the promoter region in each tissue:
 
-`mkdir analyses/peaks.analysis`
+```
+mkdir analyses/peaks.analysis
+```
 
-`cut -f-2 analyses/bigBed.peaks.ids.txt |`
-`while read filename tissue; do `
-  `bedtools intersect -a data/bed.files/"$filename".bed -b annotation/gencode.v24.protein.coding.non.redundant.TSS.bed -u > analyses/peaks.analysis/promoters.with.peaks."$tissue".ATACseq.bed`
-`done`
+```
+cut -f-2 analyses/bigBed.peaks.ids.txt |\
+while read filename tissue; do\ 
+  bedtools intersect -a data/bed.files/"$filename".bed -b annotation/gencode.v24.protein.coding.non.redundant.TSS.bed -u > analyses/peaks.analysis/promoters.with.peaks."$tissue".ATACseq.bed\
+done
+```
 
 to report the ATAC-seq peaks in the promoter regions we do:
 
-`wc -l analyses/peaks.analysis/promoters.with.peaks.*.ATACseq.bed`
+```
+wc -l analyses/peaks.analysis/promoters.with.peaks.*.ATACseq.bed
+```
 
 And we get:
- 
-`47871 analyses/peaks.analysis/promoters.with.peaks.sigmoid_colon.ATACseq.bed`
 
-`44749 analyses/peaks.analysis/promoters.with.peaks.stomach.ATACseq.bed`
+``` 
+47871 analyses/peaks.analysis/promoters.with.peaks.sigmoid_colon.ATACseq.bed
 
-`92620 total`
+44749 analyses/peaks.analysis/promoters.with.peaks.stomach.ATACseq.bed
+
+92620 total
+```
 
 Sumariszing we have: **47871** ATAC-seq peaks in the promoter regions for **Sigmoid Colon** and **44749** for **Stomach** sample.
 
@@ -155,86 +179,119 @@ Sumariszing we have: **47871** ATAC-seq peaks in the promoter regions for **Sigm
 
 Combine the 2 bed files:
 
-```cat annotation/gencode.v24.protein.coding.gene.body.bed annotation/gencode.v24.protein.coding.non.redundant.TSS.bed > gencode.v24.genes-promoters.bed```
+```
+cat annotation/gencode.v24.protein.coding.gene.body.bed annotation/gencode.v24.protein.coding.non.redundant.TSS.bed > gencode.v24.genes-promoters.bed
+```
 
-`cut -f-2 analyses/bigBed.peaks.ids.txt |
-   while read filename tissue; do
-     bedtools intersect -a data/bed.files/"$filename".bed -b annotation/gencode.v24.genes-promoters.bed -v > analyses/peaks.analysis/peaks.outside.genes."$tissue".ATACseq.bed
-done`
+```
+cut -f-2 analyses/bigBed.peaks.ids.txt |\
+   while read filename tissue; do\
+     bedtools intersect -a data/bed.files/"$filename".bed -b annotation/gencode.v24.genes-promoters.bed -v > analyses/peaks.analysis/peaks.outside.genes."$tissue".ATACseq.bed\
+done
+```
 
 Explore the files and count the number of peaks for each tissue 
 
+```
 head analyses/peaks.analysis/peaks.outside.genes.*.ATACseq.bed
+```
+And to get the number of peaks outside genes:
 
+```
 wc -l analyses/peaks.analysis/peaks.outside.genes.*.ATACseq.bed
- 
- 35306 analyses/peaks.analysis/peaks.outside.genes.sigmoid_colon.ATACseq.bed
- 32795 analyses/peaks.analysis/peaks.outside.genes.stomach.ATACseq.bed
- 68101 total
+```
+And we get:
+
+``` 
+35306 analyses/peaks.analysis/peaks.outside.genes.sigmoid_colon.ATACseq.bed
+32795 analyses/peaks.analysis/peaks.outside.genes.stomach.ATACseq.bed
+68101 total
+```
+Sumariszing we have: **35306** ATAC-seq peaks outside genes for **Sigmoid Colon** and **32795** for **Stomach** sample.
 
 # Distal regulatory activity
 
-## 1 Create a folder regulatory_elements inside epigenomics_uvic. This will be the folder where you store all your subsequent results. 
+## 1. Create a folder regulatory_elements inside epigenomics_uvic. This will be the folder where you store all your subsequent results. 
 
-# move to folder epigenomics_uvic
+Move to folder epigenomics_uvic
 
+```
 mkdir regulatory_elements
+```
 
-## 2 Distal regulatory regions are usually found to be flanked by both H3K27ac and H3K4me1. From your starting catalogue of open regions in each tissue, select those that overlap peaks of H3K27ac AND H3K4me1 in the corresponding tissue. You will get a list of candidate distal regulatory elements for each tissue. How many are they? 
+## 2. Distal regulatory regions are usually found to be flanked by both H3K27ac and H3K4me1. From your starting catalogue of open regions in each tissue, select those that overlap peaks of H3K27ac AND H3K4me1 in the corresponding tissue. You will get a list of candidate distal regulatory elements for each tissue. How many are they? 
 
+```
 mkdir analyses
 
 mkdir -p data/bigBed.files
+```
 
-# bigBed peak calling files (H3K27ac AND H3K4me1, bigBed narrow, pseudoreplicated peaks, assembly GRCh38, most recent file for each tissue)
+We download the BigBed peak calling files (H3K27ac AND H3K4me1, bigBed narrow, pseudoreplicated peaks, assembly GRCh38, most recent file for each tissue)
 
-## H3K27ac
+### H3K27ac:
 
-grep -F H3K27ac ../ChIP-seq/metadata.tsv |
-grep -F "bigBed_narrowPeak" |
-grep -F "pseudoreplicated_peaks" |
-grep -F "GRCh38" |
-awk 'BEGIN{FS=OFS="\t"}{print $1, $11, $23}' |
-sort -k2,2 -k1,1r |
+```
+grep -F H3K27ac ../ChIP-seq/metadata.tsv |\
+grep -F "bigBed_narrowPeak" |\
+grep -F "pseudoreplicated_peaks" |\
+grep -F "GRCh38" |\
+awk 'BEGIN{FS=OFS="\t"}{print $1, $11, $23}' |\
+sort -k2,2 -k1,1r |\
 sort -k2,2 -u > analyses/H3K27ac.bigBed.peaks.ids.txt
 
-cut -f1 analyses/H3K27ac.bigBed.peaks.ids.txt |
-while read filename; do
-  wget -P data/bigBed.files "https://www.encodeproject.org/files/$filename/@@download/$filename.bigBed"
+cut -f1 analyses/H3K27ac.bigBed.peaks.ids.txt |\
+while read filename; do \
+  wget -P data/bigBed.files "https://www.encodeproject.org/files/$filename/@@download/$filename.bigBed" \
 done
+```
 
 
-## H3K4me1
+### H3K4me1:
 
-grep -F H3K4me1 ../ChIP-seq/metadata.tsv |
-grep -F "bigBed_narrowPeak" |
-grep -F "pseudoreplicated_peaks" |
-grep -F "GRCh38" |
-awk 'BEGIN{FS=OFS="\t"}{print $1, $11, $23}' |
-sort -k2,2 -k1,1r |
+```
+grep -F H3K4me1 ../ChIP-seq/metadata.tsv |\
+grep -F "bigBed_narrowPeak" |\
+grep -F "pseudoreplicated_peaks" |\
+grep -F "GRCh38" |\
+awk 'BEGIN{FS=OFS="\t"}{print $1, $11, $23}' |\
+sort -k2,2 -k1,1r |\
 sort -k2,2 -u > analyses/H3K4me1.bigBed.peaks.ids.txt
 
-cut -f1 analyses/H3K4me1.bigBed.peaks.ids.txt |
-while read filename; do
-  wget -P data/bigBed.files "https://www.encodeproject.org/files/$filename/@@download/$filename.bigBed"
+cut -f1 analyses/H3K4me1.bigBed.peaks.ids.txt |\
+while read filename; do\
+  wget -P data/bigBed.files "https://www.encodeproject.org/files/$filename/@@download/$filename.bigBed"\
 done
+```
+And with the following command, we get the bidBed peaks ids:
 
+```
 cat analyses/*.bigBed.peaks.ids.txt
+```
 
-# ENCFF872UHN	sigmoid_colon	H3K27ac-human
-# ENCFF977LBD	stomach	H3K27ac-human
-# ENCFF724ZOF	sigmoid_colon	H3K4me1-human
-# ENCFF844XRN	stomach	H3K4me1-human
+ENCFF872UHN	sigmoid_colon	H3K27ac-human
+ENCFF977LBD	stomach	H3K27ac-human
+ENCFF724ZOF	sigmoid_colon	H3K4me1-human
+ENCFF844XRN	stomach	H3K4me1-human
 
 
-### as we did before check their integrity by verifying their MD5 hash (digital fingerprint of the file)
+As we did before check their integrity by verifying their MD5 hash (digital fingerprint of the file)
 
+```
 head -1 ../ChIP-seq/metadata.tsv | awk 'BEGIN{FS=OFS="\t"}{for (i=1;i<=NF;i++){print $i, i}}' ### MD5 is column 46
+```
 
+Check MD5 by doing:
 
-#### check MD5 by doing:
-
-for file_type in bigBed; do ../bin/selectRows.sh <(cut -f1 analyses/"$file_type".*.txt) ../ChIP-seq/metadata.tsv | cut -f1,46 > data/"$file_type".files/md5sum.txt; cat data/"$file_type".files/md5sum.txt | while read filename original_md5sum; do md5sum data/"$file_type".files/"$filename"."$file_type" | awk -v filename="$filename" -v original_md5sum="$original_md5sum" 'BEGIN{FS=" "; OFS="\t"}{print filename, original_md5sum, $1}'; done > tmp; mv tmp data/"$file_type".files/md5sum.txt;  awk '$2!=$3' data/"$file_type".files/md5sum.txt; done
+```
+for file_type in bigBed; do \
+   ../bin/selectRows.sh <(cut -f1 analyses/"$file_type".*.txt) ../ChIP-seq/metadata.tsv |\
+cut -f1,46 > data/"$file_type".files/md5sum.txt; cat data/"$file_type".files/md5sum.txt |\ 
+while read filename original_md5sum; do\ 
+   md5sum data/"$file_type".files/"$filename"."$file_type" |\ 
+awk -v filename="$filename" -v original_md5sum="$original_md5sum" 'BEGIN{FS=" "; OFS="\t"}{print filename, original_md5sum, $1}'; done > tmp; mv tmp data/"$file_type".files/md5sum.txt;  awk '$2!=$3' data/"$file_type".files/md5sum.txt;\ 
+done
+```
 
 for file_type in bigBed; do
 
