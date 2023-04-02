@@ -1,81 +1,89 @@
-Welcome to the Epigenomics_task wiki!
-
-sudo docker run -v /Users/scarbonell/Desktop/Epigenomics:/Users/scarbonell/Desktop/Epigenomics -w /Users/scarbonell/Desktop/Epigenomics --rm -it dgarrimar/epigenomics_course
 
 
-### move to ATAC-seq working directory
+# EN‐TEx ATAC‐seq data: downstream analyses
 
-cd ATAC-seq
-
-
-###download ENCODE ATAC-seq metadata 
-
-../bin/download.metadata.sh "https://www.encodeproject.org/metadata/?replicates.library.biosample.donor.uuid=d370683e-81e7-473f-8475-7716d027849b&status=released&status=submitted&status=in+progress&assay_slims=DNA+accessibility&assay_title=ATAC-seq&biosample_ontology.term_name=sigmoid+colon&biosample_ontology.term_name=stomach&type=Experiment"
+`sudo docker run -v /Users/scarbonell/Desktop/Epigenomics:/Users/scarbonell/Desktop/Epigenomics -w /Users/scarbonell/Desktop/Epigenomics --rm -it dgarrimar/epigenomics_course`
 
 
-###explore the structure of the metadata file by having a look at the header and with awk find the field are we interested in
+Move to ATAC-seq working directory
 
-head -1 metadata.tsv
-
-head -1 metadata.tsv | awk 'BEGIN{FS=OFS="\t"}{for (i=1;i<=NF;i++){print $i, i}}'
+`cd ATAC-seq`
 
 
-###inside epigenomics_uvic/ATAC-seq create the folders analyses data/bigBed.files to store the data
+Download ENCODE ATAC-seq metadata 
 
-mkdir analyses
-
-mkdir -p data/bigBed.files #with -p we create the root folder if not present
+`../bin/download.metadata.sh "https://www.encodeproject.org/metadata/?replicates.library.biosample.donor.uuid=d370683e-81e7-473f-8475-7716d027849b&status=released&status=submitted&status=in+progress&assay_slims=DNA+accessibility&assay_title=ATAC-seq&biosample_ontology.term_name=sigmoid+colon&biosample_ontology.term_name=stomach&type=Experiment"`
 
 
-###parse the metadata.tsv file to retrieve ATAC-seq data
+Explore the structure of the metadata file by having a look at the header and with awk find the field are we interested in
 
-##for bigBed
+`head -1 metadata.tsv`
 
-grep -F ATAC-seq metadata.tsv | grep -F "bigBed_narrowPeak" | grep -F "pseudoreplicated_peaks" | grep -F "GRCh38" | awk 'BEGIN{FS=OFS="\t"}{print $1, $11, $23}' | sort -k2,2 -k1,1r | sort -k2,2 -u > analyses/bigBed.peaks.ids.txt  
-
-### with awk we select columns File_accession, Biosample_term_name and Experiment_target
-
-cat analyses/bigBed.peaks.ids.txt
-
-### we will get ATAC-seq bigBed ID for sigmoid_colon (ENCFF287UHP) and  stomach (ENCFF762IFP)
+`head -1 metadata.tsv | awk 'BEGIN{FS=OFS="\t"}{for (i=1;i<=NF;i++){print $i, i}}'`
 
 
-##with the ID we can download them from ENCODE portal by doing: 
+Inside epigenomics_uvic/ATAC-seq create the folders analyses data/bigBed.files to store the data
 
-cut -f1 analyses/bigBed.peaks.ids.txt | while read filename; do wget -P data/bigBed.files "https://www.encodeproject.org/files/$filename/@@download/$filename.bigBed"; done
+`mkdir analyses`
 
-###check their integrity by verifying their MD5 hash (digital fingerprint of the file)
+`mkdir -p data/bigBed.files #with -p we create the root folder if not present`
 
-head -1 metadata.tsv | awk 'BEGIN{FS=OFS="\t"}{for (i=1;i<=NF;i++){print $i, i}}' ### MD5 is column 46
+Parse the metadata.tsv file to retrieve bigBed ATAC-seq data: 
 
-#### check MD5 by doing:
+`grep -F ATAC-seq metadata.tsv | 
+grep -F "bigBed_narrowPeak" | 
+grep -F "pseudoreplicated_peaks" | 
+grep -F "GRCh38" | 
+awk 'BEGIN{FS=OFS="\t"}{print , 1, 3}' | #With awk we select columns: File_accession, Biosample_term_name and Experiment_target
+sort -k2,2 -k1,1r | 
+sort -k2,2 -u > analyses/bigBed.peaks.ids.txt`  
 
-for file_type in bigBed; do ../bin/selectRows.sh <(cut -f1 analyses/"$file_type".*.ids.txt) metadata.tsv | cut -f1,46 > data/"$file_type".files/md5sum.txt; cat data/"$file_type".files/md5sum.txt | while read filename original_md5sum; do md5sum data/"$file_type".files/"$filename"."$file_type" | awk -v filename="$filename" -v original_md5sum="$original_md5sum" 'BEGIN{FS=" "; OFS="\t"}{print filename, original_md5sum, $1}'; done > tmp; mv tmp data/"$file_type".files/md5sum.txt;  awk '$2!=$3' data/"$file_type".files/md5sum.txt; done
+with:
 
-for file_type in bigBed; do
+`cat analyses/bigBed.peaks.ids.txt`
 
-  # retrieve original MD5 hash from the metadata
-  ../bin/selectRows.sh <(cut -f1 analyses/"$file_type".*.ids.txt) metadata.tsv | cut -f1,46 > data/"$file_type".files/md5sum.txt
+we will get ATAC-seq bigBed ID for sigmoid_colon (ENCFF287UHP) and  stomach (ENCFF762IFP)
 
-  # compute MD5 hash on the downloaded files 
-  cat data/"$file_type".files/md5sum.txt |
-  while read filename original_md5sum; do 
-    md5sum data/"$file_type".files/"$filename"."$file_type" |
-    awk -v filename="$filename" -v original_md5sum="$original_md5sum" 'BEGIN{FS=" "; OFS="\t"}{print filename, original_md5sum, $1}' 
-  done > tmp 
-  mv tmp data/"$file_type".files/md5sum.txt
+With the ID we can download them from ENCODE portal by doing: 
 
-  # make sure there are no files for which original and computed MD5 hashes differ
-  awk '$2!=$3' data/"$file_type".files/md5sum.txt
+`cut -f1 analyses/bigBed.peaks.ids.txt | 
+while read filename; do 
+wget -P data/bigBed.files "https://www.encodeproject.org/files/$filename/@@download/$filename.bigBed"; 
+done`
 
-done
+Check their integrity by verifying their MD5 hash (digital fingerprint of the file)
 
+`head -1 metadata.tsv | awk 'BEGIN{FS=OFS="\t"}{for (i=1;i<=NF;i++){print $i, i}}' ### MD5 is column 46`
 
-###we can double check the files to be sure is correct moving to bigBed directory and doing
+Check MD5 by doing:
 
-cat md5sum.txt
+## check duplicate code!
 
-###bigBed
+`for file_type in bigBed; do ../bin/selectRows.sh <(cut -f1 analyses/"$file_type".*.ids.txt) metadata.tsv | cut -f1,46 > data/"$file_type".files/md5sum.txt; cat data/"$file_type".files/md5sum.txt | while read filename original_md5sum; do md5sum data/"$file_type".files/"$filename"."$file_type" | awk -v filename="$filename" -v original_md5sum="$original_md5sum" 'BEGIN{FS=" "; OFS="\t"}{print filename, original_md5sum, }'; done > tmp; mv tmp data/"$file_type".files/md5sum.txt;  awk '!=' data/"$file_type".files/md5sum.txt; done`
+
+`for file_type in bigBed; do`
+
+  `# retrieve original MD5 hash from the metadata`
+  `../bin/selectRows.sh <(cut -f1 analyses/"$file_type".*.ids.txt) metadata.tsv | cut -f1,46 > data/"$file_type".files/md5sum.txt`
+
+  `# compute MD5 hash on the downloaded files `
+  `cat data/"$file_type".files/md5sum.txt |`
+  `while read filename original_md5sum; do `
+    `md5sum data/"$file_type".files/"$filename"."$file_type" |`
+    `awk -v filename="$filename" -v original_md5sum="$original_md5sum" 'BEGIN{FS=" "; OFS="\t"}{print filename, original_md5sum, }' `
+  `done > tmp `
+  `mv tmp data/"$file_type".files/md5sum.txt`
+
+  `# make sure there are no files for which original and computed MD5 hashes differ`
+  `awk '!=' data/"$file_type".files/md5sum.txt`
+
+`done`
+
+We can double-check the files to be sure are correct moving to the bigBed directory and doing
+
+`cat md5sum.txt`
+
+And we will obtain:
 
 ENCFF762IFP	f6a97407b6ba4697108e74451fb3eaf4	f6a97407b6ba4697108e74451fb3eaf4
 ENCFF287UHP	46f2ae76779da5be7de09b63d5c2ceb9	46f2ae76779da5be7de09b63d5c2ceb9
@@ -83,21 +91,24 @@ ENCFF287UHP	46f2ae76779da5be7de09b63d5c2ceb9	46f2ae76779da5be7de09b63d5c2ceb9
 
 ######
 
-mkdir annotation
+`mkdir annotation`
 
-### GENCODE annotation v24 gencode.v24.protein.coding.non.redundant.TSS.bed (list of promoters, [-2 kb, +2 Kb] from TSS, of protein-coding genes),gencode.v24.protein.coding.gene.body.bed => make a copy from ChIP-seq/annotation and move to the folder ATAC-seq/annotation
+Annotation files needed (GENCODE annotation v24): 
+* gencode.v24.protein.coding.non.redundant.TSS.bed (list of promoters, [-2 kb, +2 Kb] from TSS, of protein-coding genes) 
+* gencode.v24.protein.coding.gene.body.bed 
 
-cp /Users/scarbonell/Desktop/Epigenomics/epigenomics_uvic/ChIP-seq/annotation/{gencode.v24.protein.coding.non.redundant.TSS.bed,gencode.v24.protein.coding.gene.body.bed} /Users/scarbonell/Desktop/Epigenomics/epigenomics_uvic/ATAC-seq/annotation
+Instead of downloading them again we can make a copy from ChIP-seq/annotation and move to the folder ATAC-seq/annotation
 
+`cp /Users/scarbonell/Desktop/Epigenomics/epigenomics_uvic/ChIP-seq/annotation/{gencode.v24.protein.coding.non.redundant.TSS.bed,gencode.v24.protein.coding.gene.body.bed} /Users/scarbonell/Desktop/Epigenomics/epigenomics_uvic/ATAC-seq/annotation`
 
-####Convert bigBed files of ATAC-seq peaks to BED files with the bigBedToBed command
+Convert bigBed files of ATAC-seq peaks to BED files with the bigBedToBed command
 
-mkdir data/bed.files
+`mkdir data/bed.files`
 
-cut -f1 analyses/bigBed.peaks.ids.txt |
-while read filename; do
-  bigBedToBed data/bigBed.files/"$filename".bigBed data/bed.files/"$filename".bed
-done
+`cut -f1 analyses/bigBed.peaks.ids.txt |`
+`while read filename; do`
+  `bigBedToBed data/bigBed.files/"$filename".bigBed data/bed.files/"$filename".bed`
+`done`
 
 
 ###############################################################
