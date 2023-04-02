@@ -30,19 +30,23 @@ head -1 metadata.tsv | awk 'BEGIN{FS=OFS="\t"}{for (i=1;i<=NF;i++){print $i, i}}
 
 Inside epigenomics_uvic/ATAC-seq create the folders analyses data/bigBed.files to store the data
 
-`mkdir analyses`
+```
+mkdir analyses
 
-`mkdir -p data/bigBed.files #with -p we create the root folder if not present`
+mkdir -p data/bigBed.files #with -p we create the root folder if not present
+```
 
 Parse the metadata.tsv file to retrieve bigBed ATAC-seq data: 
 
-`grep -F ATAC-seq metadata.tsv | 
-grep -F "bigBed_narrowPeak" | 
-grep -F "pseudoreplicated_peaks" | 
-grep -F "GRCh38" | 
+```
+grep -F ATAC-seq metadata.tsv | \
+grep -F "bigBed_narrowPeak" | \
+grep -F "pseudoreplicated_peaks" | \
+grep -F "GRCh38" | \
 awk 'BEGIN{FS=OFS="\t"}{print , 1, 3}' | #With awk we select columns: File_accession, Biosample_term_name and Experiment_target
-sort -k2,2 -k1,1r | 
-sort -k2,2 -u > analyses/bigBed.peaks.ids.txt`  
+sort -k2,2 -k1,1r | \
+sort -k2,2 -u > analyses/bigBed.peaks.ids.txt 
+```
 
 with:
 
