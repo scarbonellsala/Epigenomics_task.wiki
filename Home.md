@@ -50,16 +50,20 @@ sort -k2,2 -u > analyses/bigBed.peaks.ids.txt
 
 with:
 
-`cat analyses/bigBed.peaks.ids.txt`
+```
+cat analyses/bigBed.peaks.ids.txt
+```
 
 we will get ATAC-seq bigBed ID for sigmoid_colon (ENCFF287UHP) and  stomach (ENCFF762IFP)
 
 With the ID we can download them from ENCODE portal by doing: 
 
-`cut -f1 analyses/bigBed.peaks.ids.txt | 
-while read filename; do 
-wget -P data/bigBed.files "https://www.encodeproject.org/files/$filename/@@download/$filename.bigBed"; 
-done`
+```
+cut -f1 analyses/bigBed.peaks.ids.txt | \
+while read filename; do \
+  wget -P data/bigBed.files "https://www.encodeproject.org/files/$filename/@@download/$filename.bigBed"; \ 
+done
+```
 
 Check their integrity by verifying their MD5 hash (digital fingerprint of the file)
 
