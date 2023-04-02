@@ -110,27 +110,32 @@ Convert bigBed files of ATAC-seq peaks to BED files with the bigBedToBed command
   `bigBedToBed data/bigBed.files/"$filename".bigBed data/bed.files/"$filename".bed`
 `done`
 
+Now we have the files we can start addressing task questions:
 
-###############################################################
-### 4.1 the number of peaks that intersect promoter regions####
-###############################################################
+## 4.1 Report the number of peaks that intersect promoter regions
 
+Retrieve peaks of ATAC-seq at the promoter region in each tissue:
 
-###Retrieve peaks of ATAC-seq at the promoter region in each tissue:
+`mkdir analyses/peaks.analysis`
 
-mkdir analyses/peaks.analysis
+`cut -f-2 analyses/bigBed.peaks.ids.txt |`
+`while read filename tissue; do `
+  `bedtools intersect -a data/bed.files/"$filename".bed -b annotation/gencode.v24.protein.coding.non.redundant.TSS.bed -u > analyses/peaks.analysis/promoters.with.peaks."$tissue".ATACseq.bed`
+`done`
 
-cut -f-2 analyses/bigBed.peaks.ids.txt |
-while read filename tissue; do 
-  bedtools intersect -a data/bed.files/"$filename".bed -b annotation/gencode.v24.protein.coding.non.redundant.TSS.bed -u > analyses/peaks.analysis/promoters.with.peaks."$tissue".ATACseq.bed
-done
+to report the ATAC-seq peaks in the promoter regions we do:
 
-wc -l analyses/peaks.analysis/promoters.with.peaks.*.ATACseq.bed
+`wc -l analyses/peaks.analysis/promoters.with.peaks.*.ATACseq.bed`
 
-# 47871 analyses/peaks.analysis/promoters.with.peaks.sigmoid_colon.ATACseq.bed
-# 44749 analyses/peaks.analysis/promoters.with.peaks.stomach.ATACseq.bed
-# 92620 total
+And we get:
+ 
+`47871 analyses/peaks.analysis/promoters.with.peaks.sigmoid_colon.ATACseq.bed`
 
+`44749 analyses/peaks.analysis/promoters.with.peaks.stomach.ATACseq.bed`
+
+`92620 total`
+
+Sumariszing we have: **47871** ATAC-seq peaks in the promoter regions for **Sigmoid Colon** and **44749** for **stomach**
 
 ####################################################################################################################
 ### 4.2. the number of peaks that fall outside gene coordinates (whole gene body, not just the promoter regions).###
