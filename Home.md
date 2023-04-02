@@ -137,9 +137,7 @@ And we get:
 
 Sumariszing we have: **47871** ATAC-seq peaks in the promoter regions for **Sigmoid Colon** and **44749** for **Stomach** sample.
 
-####################################################################################################################
-### 4.2. the number of peaks that fall outside gene coordinates (whole gene body, not just the promoter regions).###
-####################################################################################################################
+## 4.2. the number of peaks that fall outside gene coordinates (whole gene body, not just the promoter regions).
 
 ### combine the 2 bed files
 
@@ -156,9 +154,9 @@ head analyses/peaks.analysis/peaks.outside.genes.*.ATACseq.bed
 
 wc -l analyses/peaks.analysis/peaks.outside.genes.*.ATACseq.bed
  
-# 35306 analyses/peaks.analysis/peaks.outside.genes.sigmoid_colon.ATACseq.bed
-# 32795 analyses/peaks.analysis/peaks.outside.genes.stomach.ATACseq.bed
-# 68101 total
+ 35306 analyses/peaks.analysis/peaks.outside.genes.sigmoid_colon.ATACseq.bed
+ 32795 analyses/peaks.analysis/peaks.outside.genes.stomach.ATACseq.bed
+ 68101 total
 
 #################################################################
 
