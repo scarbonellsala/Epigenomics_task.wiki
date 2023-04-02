@@ -483,96 +483,118 @@ wc -l regulatory.elements.starts.tsv
 
 4008 regulatory.elements.starts.tsv (matches with number above)
 
-############################################################################################################################################
-## 5.4: Focus on protein-coding genes located on chromosome 1. From the BED file of gene body coordinates that you generated here, prepare a tab-separated file called gene.starts.tsv which will store the name of the gene in the first column, and the start coordinate of the gene on the second column (REMEMBER: for genes located on the minus strand, the start coordinate will be at the 3'). Use the command below as a starting point:
-############################################################################################################################################
 
 
+## 4. Focus on protein-coding genes located on chromosome 1. From the BED file of gene body coordinates that you generated here, prepare a tab-separated file called gene.starts.tsv which will store the name of the gene in the first column, and the start coordinate of the gene on the second column (REMEMBER: for genes located on the minus strand, the start coordinate will be at the 3'). Use the command below as a starting point:
+
+```
 wc -l ../ATAC-Seq/annotation/gencode.v24.protein.coding.gene.body.bed 
 
 
 awk 'BEGIN{FS=OFS="\t"} $1=="chr1" {if ($6=="+"){start=$2} else {start=$3}; print $4, start}' ../ATAC-Seq/annotation/gencode.v24.protein.coding.gene.body.bed | head
 
 awk 'BEGIN{FS=OFS="\t"} $1=="chr1" {if ($6=="+"){start=$2} else {start=$3}; print $4, start}' ../ATAC-Seq/annotation/gencode.v24.protein.coding.gene.body.bed > gene.starts.tsv
+```
 
 
-############################################################################################################################################
-## 5.5: Download or copy this python script inside the epigenomics_uvic/bin folder. Have a look at the help page of this script to understand how it works: python ../bin/get.distance.py -h 
-## This script takes as input two distinct arguments: 1) --input corresponds to the file gene.starts.tsv (i.e. the file you generated in Task #4); 2) --start corresponds to the 5' coordinate of a regulatory element. Complete the python script so that for a given coordinate --start the script returns the closest gene, the start of the gene and the distance of the regulatory element.
-############################################################################################################################################
+## 5. Download or copy this python script inside the epigenomics_uvic/bin folder. Have a look at the help page of this script to understand how it works: python ../bin/get.distance.py -h 
 
+This script takes as input two distinct arguments: 1) --input corresponds to the file gene.starts.tsv (i.e. the file you generated in Task #4); 2) --start corresponds to the 5' coordinate of a regulatory element. Complete the python script so that for a given coordinate --start the script returns the closest gene, the start of the gene and the distance of the regulatory element.
+
+```
 python ../bin/get.distance.py --input gene.starts.tsv --start 980000
+```
 
-# ENSG00000187642.9	982093	2093
+ENSG00000187642.9	982093	2093
 
 
-############################################################################################################################################
-## 5.6: For each regulatory element contained in the file regulatory.elements.starts.tsv, retrieve the closest gene and the distance to the closest gene using the python script you created above. Use the command below as a starting point: ##
-############################################################################################################################################
+## 6. For each regulatory element contained in the file regulatory.elements.starts.tsv, retrieve the closest gene and the distance to the closest gene using the python script you created above. Use the command below as a starting point: 
 
-## SIGMOID COLON
 
+### SIGMOID COLON
+
+```
 cat sigmoid_colon.regulatory.elements.starts.tsv | while read element start; do 
    python ../bin/get.distance.py --input gene.starts.tsv --start $start 
 done > sigmoid_colon.regulatoryElements.genes.distances.tsv
+```
 
+### STOMACH
 
-## STOMACH
-
+```
 cat stomach.regulatory.elements.starts.tsv | while read element start; do 
    python ../bin/get.distance.py --input gene.starts.tsv --start $start 
 done > stomach.regulatoryElements.genes.distances.tsv
+```
 
+### ALL
 
-## ALL
-
+```
 cat regulatory.elements.starts.tsv | while read element start; do 
    python ../bin/get.distance.py --input gene.starts.tsv --start $start 
 done > regulatoryElements.genes.distances.tsv
+```
 
-
-####to check is running####
+to check is running we can do:
+```
 cat regulatory.elements.starts.tsv | while read element start; do
    echo element=$element start=$start
    python ../bin/get.distance.py --input gene.starts.tsv --start $start 
 done
-##########################
+```
 
-############################################################################################################################################
-## 5.7: Use R to compute the mean and the median of the distances stored in regulatoryElements.genes.distances.tsv ##
-############################################################################################################################################
 
-### In R
+## 7. Use R to compute the mean and the median of the distances stored in regulatoryElements.genes.distances.tsv
 
-## load data:
+In R
 
+load data:
+
+```
 sigmoid_colon.regulatoryElements.genes.distances <- read.delim("~/Desktop/Epigenomics/epigenomics_uvic/regulatory_elements/sigmoid_colon.regulatoryElements.genes.distances.tsv", header=FALSE)
+
 stomach.regulatoryElements.genes.distances <- read.delim("~/Desktop/Epigenomics/epigenomics_uvic/regulatory_elements/stomach.regulatoryElements.genes.distances.tsv", header=FALSE)
+
 regulatoryElements.genes.distances <- read.delim("~/Desktop/Epigenomics/epigenomics_uvic/regulatory_elements/regulatoryElements.genes.distances.tsv", header=FALSE)
+```
 
+### SIGMOID COLON
 
-## SIGMOID COLON
+```
+mean(sigmoid_colon.regulatoryElements.genes.distances$V3)
 
-> mean(sigmoid_colon.regulatoryElements.genes.distances$V3)
 [1] 82936.13
-> median(sigmoid_colon.regulatoryElements.genes.distances$V3)
+
+median(sigmoid_colon.regulatoryElements.genes.distances$V3)
+
 [1] 39614
+```
 
 
-## STOMACH
+### STOMACH
 
-> mean(stomach.regulatoryElements.genes.distances$V3)
+```
+mean(stomach.regulatoryElements.genes.distances$V3)
+
 [1] 61329.46
-> median(stomach.regulatoryElements.genes.distances$V3)
+
+median(stomach.regulatoryElements.genes.distances$V3)
+
 [1] 36347
+```
 
 
-## ALL
+### ALL
 
-> mean(regulatoryElements.genes.distances$V3)
+```
+mean(regulatoryElements.genes.distances$V3)
+
 [1] 73189.41
-> median(regulatoryElements.genes.distances$V3)
+
+median(regulatoryElements.genes.distances$V3)
+
 [1] 37874.5
+```
 
 
 
