@@ -126,7 +126,7 @@ Convert bigBed files of ATAC-seq peaks to BED files with the bigBedToBed command
 
 Now we have the files we can start addressing task questions:
 
-## 4.1 Report the number of peaks that intersect promoter regions
+## 1 Report the number of peaks that intersect promoter regions
 
 Retrieve peaks of ATAC-seq at the promoter region in each tissue:
 
@@ -151,7 +151,7 @@ And we get:
 
 Sumariszing we have: **47871** ATAC-seq peaks in the promoter regions for **Sigmoid Colon** and **44749** for **Stomach** sample.
 
-## 4.2. the number of peaks that fall outside gene coordinates (whole gene body, not just the promoter regions).
+## 2. the number of peaks that fall outside gene coordinates (whole gene body, not just the promoter regions).
 
 Combine the 2 bed files:
 
@@ -172,16 +172,15 @@ wc -l analyses/peaks.analysis/peaks.outside.genes.*.ATACseq.bed
  32795 analyses/peaks.analysis/peaks.outside.genes.stomach.ATACseq.bed
  68101 total
 
+# Distal regulatory activity
 
-## 5.1 Create a folder regulatory_elements inside epigenomics_uvic. This will be the folder where you store all your subsequent results. 
+## 1 Create a folder regulatory_elements inside epigenomics_uvic. This will be the folder where you store all your subsequent results. 
 
 # move to folder epigenomics_uvic
 
 mkdir regulatory_elements
 
-############################################################################################################################################
-### 5.2 Distal regulatory regions are usually found to be flanked by both H3K27ac and H3K4me1. From your starting catalogue of open regions in each tissue, select those that overlap peaks of H3K27ac AND H3K4me1 in the corresponding tissue. You will get a list of candidate distal regulatory elements for each tissue. How many are they? ###
-############################################################################################################################################
+## 2 Distal regulatory regions are usually found to be flanked by both H3K27ac and H3K4me1. From your starting catalogue of open regions in each tissue, select those that overlap peaks of H3K27ac AND H3K4me1 in the corresponding tissue. You will get a list of candidate distal regulatory elements for each tissue. How many are they? 
 
 mkdir analyses
 
