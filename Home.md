@@ -2,7 +2,7 @@
 
 # EN‐TEx ATAC‐seq data: downstream analyses
 
-`sudo docker run -v /Users/scarbonell/Desktop/Epigenomics:/Users/scarbonell/Desktop/Epigenomics -w /Users/scarbonell/Desktop/Epigenomics --rm -it dgarrimar/epigenomics_course`
+```sudo docker run -v /Users/scarbonell/Desktop/Epigenomics:/Users/scarbonell/Desktop/Epigenomics -w /Users/scarbonell/Desktop/Epigenomics --rm -it dgarrimar/epigenomics_course```
 
 
 Move to ATAC-seq working directory
@@ -135,7 +135,7 @@ And we get:
 
 `92620 total`
 
-Sumariszing we have: **47871** ATAC-seq peaks in the promoter regions for **Sigmoid Colon** and **44749** for **stomach**
+Sumariszing we have: **47871** ATAC-seq peaks in the promoter regions for **Sigmoid Colon** and **44749** for **Stomach** sample.
 
 ####################################################################################################################
 ### 4.2. the number of peaks that fall outside gene coordinates (whole gene body, not just the promoter regions).###
