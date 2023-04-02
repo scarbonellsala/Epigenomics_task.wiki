@@ -105,10 +105,10 @@ cat md5sum.txt
 
 And we will obtain:
 
-```
+
 ENCFF762IFP	f6a97407b6ba4697108e74451fb3eaf4	f6a97407b6ba4697108e74451fb3eaf4
 ENCFF287UHP	46f2ae76779da5be7de09b63d5c2ceb9	46f2ae76779da5be7de09b63d5c2ceb9
-```
+
 
 ######
 
@@ -165,13 +165,10 @@ wc -l analyses/peaks.analysis/promoters.with.peaks.*.ATACseq.bed
 
 And we get:
 
-``` 
 47871 analyses/peaks.analysis/promoters.with.peaks.sigmoid_colon.ATACseq.bed
-
 44749 analyses/peaks.analysis/promoters.with.peaks.stomach.ATACseq.bed
-
 92620 total
-```
+
 
 Sumariszing we have: **47871** ATAC-seq peaks in the promoter regions for **Sigmoid Colon** and **44749** for **Stomach** sample.
 
@@ -202,11 +199,10 @@ wc -l analyses/peaks.analysis/peaks.outside.genes.*.ATACseq.bed
 ```
 And we get:
 
-``` 
 35306 analyses/peaks.analysis/peaks.outside.genes.sigmoid_colon.ATACseq.bed
 32795 analyses/peaks.analysis/peaks.outside.genes.stomach.ATACseq.bed
 68101 total
-```
+
 Sumariszing we have: **35306** ATAC-seq peaks outside genes for **Sigmoid Colon** and **32795** for **Stomach** sample.
 
 # Distal regulatory activity
@@ -292,7 +288,9 @@ while read filename original_md5sum; do\
 awk -v filename="$filename" -v original_md5sum="$original_md5sum" 'BEGIN{FS=" "; OFS="\t"}{print filename, original_md5sum, $1}'; done > tmp; mv tmp data/"$file_type".files/md5sum.txt;  awk '$2!=$3' data/"$file_type".files/md5sum.txt;\ 
 done
 ```
+### duplicate code !!!
 
+```
 for file_type in bigBed; do
 
   # retrieve original MD5 hash from the metadata
@@ -310,136 +308,180 @@ for file_type in bigBed; do
   awk '$2!=$3' data/"$file_type".files/md5sum.txt
 
 done
+```
 
-### double check verifying is correct with:
+Double check verifying the downloaded data is not corrupted with:
 
+```
 cat data/bigBed.files/md5sum.txt
+```
 
-# ENCFF977LBD	be29636550527e36c4755ea036531e75	be29636550527e36c4755ea036531e75
-# ENCFF844XRN	de679228721fb4055aa1f657c77c21a6	de679228721fb4055aa1f657c77c21a6
-# ENCFF724ZOF	c87fefbf41de3d291fa1d340a26627f5	c87fefbf41de3d291fa1d340a26627f5
-# ENCFF872UHN	2207b7b3378df7776e7ecdc2aa1a5de0	2207b7b3378df7776e7ecdc2aa1a5de0
+And we get:
 
 
-## Convert bigBed files of H3K27ac AND H3K4me1 peaks to BED files with the bigBedToBed command
+ENCFF977LBD	be29636550527e36c4755ea036531e75	be29636550527e36c4755ea036531e75
+ENCFF844XRN	de679228721fb4055aa1f657c77c21a6	de679228721fb4055aa1f657c77c21a6
+ENCFF724ZOF	c87fefbf41de3d291fa1d340a26627f5	c87fefbf41de3d291fa1d340a26627f5
+ENCFF872UHN	2207b7b3378df7776e7ecdc2aa1a5de0	2207b7b3378df7776e7ecdc2aa1a5de0
 
+
+Convert bigBed files of H3K27ac AND H3K4me1 peaks to BED files with the bigBedToBed command
+
+```
 mkdir data/bed.files
+```
 
+```
 cut -f1 analyses/*.bigBed.peaks.ids.txt |
 while read filename; do
   bigBedToBed data/bigBed.files/"$filename".bigBed data/bed.files/"$filename".bed
 done
+```
 
-## find the peaks outside the genes (distal regulatory regions) for each Histone mark (H3K27ac AND H3K4me1)
+Find the peaks outside the genes (distal regulatory regions) for each Histone mark (H3K27ac AND H3K4me1)
 
+```
 mkdir analyses/peaks.analysis
+```
 
-## H3K27ac
+### H3K27ac
 
+```
 cut -f-2 analyses/H3K27ac.bigBed.peaks.ids.txt |
 while read filename tissue; do 
   bedtools intersect -a data/bed.files/"$filename".bed -b ../ATAC-seq/annotation/gencode.v24.genes-promoters.bed -v > analyses/peaks.analysis/regulatory.regions.peaks."$tissue".H3K27ac.bed
 done
+```
 
 
-## H3K4me1
+### H3K4me1
 
+```
 cut -f-2 analyses/H3K4me1.bigBed.peaks.ids.txt |
 while read filename tissue; do 
   bedtools intersect -a data/bed.files/"$filename".bed -b ../ATAC-seq/annotation/gencode.v24.genes-promoters.bed -v > analyses/peaks.analysis/regulatory.regions.peaks."$tissue".H3K4me1.bed
 done
+```
 
+And we obtain peaks in the regulatory regions by tissue for each histone mark (H3K27ac and H3K4me1)
+
+```
 wc -l analyses/peaks.analysis/regulatory.regions.peaks.*.bed
+```
 
-# 14871 analyses/peaks.analysis/regulatory.regions.peaks.sigmoid_colon.H3K27ac.bed
-# 25201 analyses/peaks.analysis/regulatory.regions.peaks.sigmoid_colon.H3K4me1.bed
-# 14502 analyses/peaks.analysis/regulatory.regions.peaks.stomach.H3K27ac.bed
-# 13712 analyses/peaks.analysis/regulatory.regions.peaks.stomach.H3K4me1.bed
-# 68286 total
 
-# now we will merge peaks of 2 histone marks by tissue. 
+14871 analyses/peaks.analysis/regulatory.regions.peaks.sigmoid_colon.H3K27ac.bed
+25201 analyses/peaks.analysis/regulatory.regions.peaks.sigmoid_colon.H3K4me1.bed
+14502 analyses/peaks.analysis/regulatory.regions.peaks.stomach.H3K27ac.bed
+13712 analyses/peaks.analysis/regulatory.regions.peaks.stomach.H3K4me1.bed
+68286 total
 
+Now we will merge peaks of 2 histone marks by tissue. 
+
+```
 head analyses/peaks.analysis/regulatory.regions.peaks.*.bed 
+```
 
-# We need to sort unique 
+We need to sort unique 
 
-## SIGMOID COLON
+### SIGMOID COLON
 
+```
 sort -u analyses/peaks.analysis/regulatory.regions.peaks.sigmoid_colon.H3K27ac.bed analyses/peaks.analysis/regulatory.regions.peaks.sigmoid_colon.H3K4me1.bed > analyses/peaks.analysis/regulatory.regions.peaks.sigmoid_colon.bed
+```
 
-## STOMACH
+### STOMACH
 
-sort -u analyses/peaks.analysis/regulatory.regions.peaks.stomach.H3K27ac.bed analyses/peaks.analysis/regulatory.regions.peaks.stomach.H3K4me1.bed > analyses/peaks.analysis/regulatory.regions.peaks.stomach.bed 
+```
+sort -u analyses/peaks.analysis/regulatory.regions.peaks.stomach.H3K27ac.bed analyses/peaks.analysis/regulatory.regions.peaks.stomach.H3K4me1.bed > 
+analyses/peaks.analysis/regulatory.regions.peaks.stomach.bed 
+```
 
+```
 wc -l analyses/peaks.analysis/regulatory.regions.peaks.*.bed
+```
 
-# 14871 analyses/peaks.analysis/regulatory.regions.peaks.sigmoid_colon.H3K27ac.bed
-# 25201 analyses/peaks.analysis/regulatory.regions.peaks.sigmoid_colon.H3K4me1.bed
-# 40072 analyses/peaks.analysis/regulatory.regions.peaks.sigmoid_colon.bed
-# 14502 analyses/peaks.analysis/regulatory.regions.peaks.stomach.H3K27ac.bed
-# 13712 analyses/peaks.analysis/regulatory.regions.peaks.stomach.H3K4me1.bed
-# 28214 analyses/peaks.analysis/regulatory.regions.peaks.stomach.bed
 
-## Regions marked with ATAC-seq & Histone marks (H3K27ac AND H3K4me1) by tissue:
+14871 analyses/peaks.analysis/regulatory.regions.peaks.sigmoid_colon.H3K27ac.bed
+25201 analyses/peaks.analysis/regulatory.regions.peaks.sigmoid_colon.H3K4me1.bed
+40072 analyses/peaks.analysis/regulatory.regions.peaks.sigmoid_colon.bed
+14502 analyses/peaks.analysis/regulatory.regions.peaks.stomach.H3K27ac.bed
+13712 analyses/peaks.analysis/regulatory.regions.peaks.stomach.H3K4me1.bed
+28214 analyses/peaks.analysis/regulatory.regions.peaks.stomach.bed
 
-# remember from ATAC-seq analysis:
 
+Regions marked with ATAC-seq & Histone marks (H3K27ac AND H3K4me1) by tissue:
+
+Remember from ATAC-seq analysis:
+
+```
 wc -l ../ATAC-seq/analyses/peaks.analysis/peaks.outside.genes.*.ATACseq.bed
+```
 
-# 35306 ../ATAC-seq/analyses/peaks.analysis/peaks.outside.genes.sigmoid_colon.ATACseq.bed
-# 32795 ../ATAC-seq/analyses/peaks.analysis/peaks.outside.genes.stomach.ATACseq.bed
-# 68101 total
+35306 ../ATAC-seq/analyses/peaks.analysis/peaks.outside.genes.sigmoid_colon.ATACseq.bed
+32795 ../ATAC-seq/analyses/peaks.analysis/peaks.outside.genes.stomach.ATACseq.bed
+68101 total
 
 
-## SIGMOID COLON
 
+### SIGMOID COLON
+
+```
 bedtools intersect -a ../ATAC-seq/analyses/peaks.analysis/peaks.outside.genes.sigmoid_colon.ATACseq.bed -b analyses/peaks.analysis/regulatory.regions.peaks.sigmoid_colon.bed -u > analyses/peaks.analysis/distal.regulatory.elements.sigmoid_colon.bed
+```
 
+### STOMACH
 
-## STOMACH
-
+```
 bedtools intersect -a ../ATAC-seq/analyses/peaks.analysis/peaks.outside.genes.stomach.ATACseq.bed -b analyses/peaks.analysis/regulatory.regions.peaks.stomach.bed -u > analyses/peaks.analysis/distal.regulatory.elements.stomach.bed
-
+```
+```
 wc -l analyses/peaks.analysis/distal.regulatory.elements.*.bed 
+```
 
-# 21077 analyses/peaks.analysis/distal.regulatory.elements.sigmoid_colon.bed
-# 16172 analyses/peaks.analysis/distal.regulatory.elements.stomach.bed
-# 37249 total
 
+21077 analyses/peaks.analysis/distal.regulatory.elements.sigmoid_colon.bed
+16172 analyses/peaks.analysis/distal.regulatory.elements.stomach.bed
+37249 total
+
+
+```
 head analyses/peaks.analysis/distal.regulatory.elements.*.bed
+```
 
+## 3. Focus on regulatory elements that are located on chromosome 1 (hint: to parse a file based on the value of a specific column, have a look at what we did here), and generate a file regulatory.elements.starts.tsv that contains the name of the regulatory region (i.e. the name of the original ATAC-seq peak) and the start (5') coordinate of the region.
 
-############################################################################################################################################
-## 5.3: Focus on regulatory elements that are located on chromosome 1 (hint: to parse a file based on the value of a specific column, have a look at what we did here), and generate a file regulatory.elements.starts.tsv that contains the name of the regulatory region (i.e. the name of the original ATAC-seq peak) and the start (5') coordinate of the region.##
-############################################################################################################################################
+### SIGMOID COLON
 
-
-
-
-## SIGMOID COLON
-
+```
 awk 'BEGIN{FS=OFS="\t"} $1=="chr1" {print $4,$2}' analyses/peaks.analysis/distal.regulatory.elements.sigmoid_colon.bed > sigmoid_colon.regulatory.elements.starts.tsv
+```
 
+### STOMACH
 
-## STOMACH
-
+```
 awk 'BEGIN{FS=OFS="\t"} $1=="chr1" {print $4,$2}' analyses/peaks.analysis/distal.regulatory.elements.stomach.bed > stomach.regulatory.elements.starts.tsv
+```
 
-
+```
 wc -l analyses/peaks.analysis/*.regulatory.elements.starts.tsv
-
-# 2200 sigmoid_colon.regulatory.elements.starts.tsv
-# 1808 stomach.regulatory.elements.starts.tsv
-# 4008 total
+```
 
 
-## ALL TOGETHER
+2200 sigmoid_colon.regulatory.elements.starts.tsv
+1808 stomach.regulatory.elements.starts.tsv
+4008 total
 
+
+### ALL TOGETHER
+
+```
 cat sigmoid_colon.regulatory.elements.starts.tsv stomach.regulatory.elements.starts.tsv > regulatory.elements.starts.tsv
 
 wc -l regulatory.elements.starts.tsv
+```
 
-# 4008 regulatory.elements.starts.tsv (matches with number above)
+4008 regulatory.elements.starts.tsv (matches with number above)
 
 ############################################################################################################################################
 ## 5.4: Focus on protein-coding genes located on chromosome 1. From the BED file of gene body coordinates that you generated here, prepare a tab-separated file called gene.starts.tsv which will store the name of the gene in the first column, and the start coordinate of the gene on the second column (REMEMBER: for genes located on the minus strand, the start coordinate will be at the 3'). Use the command below as a starting point:
