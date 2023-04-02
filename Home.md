@@ -2,25 +2,31 @@
 
 # EN‐TEx ATAC‐seq data: downstream analyses
 
-```sudo docker run -v /Users/scarbonell/Desktop/Epigenomics:/Users/scarbonell/Desktop/Epigenomics -w /Users/scarbonell/Desktop/Epigenomics --rm -it dgarrimar/epigenomics_course```
+```
+sudo docker run -v /Users/scarbonell/Desktop/Epigenomics:/Users/scarbonell/Desktop/Epigenomics -w /Users/scarbonell/Desktop/Epigenomics --rm -it dgarrimar/epigenomics_course
+```
 
 
 Move to ATAC-seq working directory
 
-`cd ATAC-seq`
-
+```
+cd ATAC-seq
+```
 
 Download ENCODE ATAC-seq metadata 
 
-`../bin/download.metadata.sh "https://www.encodeproject.org/metadata/?replicates.library.biosample.donor.uuid=d370683e-81e7-473f-8475-7716d027849b&status=released&status=submitted&status=in+progress&assay_slims=DNA+accessibility&assay_title=ATAC-seq&biosample_ontology.term_name=sigmoid+colon&biosample_ontology.term_name=stomach&type=Experiment"`
+```
+../bin/download.metadata.sh "https://www.encodeproject.org/metadata/?replicates.library.biosample.donor.uuid=d370683e-81e7-473f-8475-7716d027849b&status=released&status=submitted&status=in+progress&assay_slims=DNA+accessibility&assay_title=ATAC-seq&biosample_ontology.term_name=sigmoid+colon&biosample_ontology.term_name=stomach&type=Experiment"
+```
 
 
 Explore the structure of the metadata file by having a look at the header and with awk find the field are we interested in
 
-`head -1 metadata.tsv`
+```
+head -1 metadata.tsv
 
-`head -1 metadata.tsv | awk 'BEGIN{FS=OFS="\t"}{for (i=1;i<=NF;i++){print $i, i}}'`
-
+head -1 metadata.tsv | awk 'BEGIN{FS=OFS="\t"}{for (i=1;i<=NF;i++){print $i, i}}'
+```
 
 Inside epigenomics_uvic/ATAC-seq create the folders analyses data/bigBed.files to store the data
 
@@ -139,16 +145,16 @@ Sumariszing we have: **47871** ATAC-seq peaks in the promoter regions for **Sigm
 
 ## 4.2. the number of peaks that fall outside gene coordinates (whole gene body, not just the promoter regions).
 
-### combine the 2 bed files
+Combine the 2 bed files:
 
-cat annotation/gencode.v24.protein.coding.gene.body.bed annotation/gencode.v24.protein.coding.non.redundant.TSS.bed > gencode.v24.genes-promoters.bed
+```cat annotation/gencode.v24.protein.coding.gene.body.bed annotation/gencode.v24.protein.coding.non.redundant.TSS.bed > gencode.v24.genes-promoters.bed```
 
-cut -f-2 analyses/bigBed.peaks.ids.txt |
-while read filename tissue; do 
-  bedtools intersect -a data/bed.files/"$filename".bed -b annotation/gencode.v24.genes-promoters.bed -v > analyses/peaks.analysis/peaks.outside.genes."$tissue".ATACseq.bed
-done
+`cut -f-2 analyses/bigBed.peaks.ids.txt |
+   while read filename tissue; do
+     bedtools intersect -a data/bed.files/"$filename".bed -b annotation/gencode.v24.genes-promoters.bed -v > analyses/peaks.analysis/peaks.outside.genes."$tissue".ATACseq.bed
+done`
 
-# explore the files and count the number of peaks for each tissue 
+Explore the files and count the number of peaks for each tissue 
 
 head analyses/peaks.analysis/peaks.outside.genes.*.ATACseq.bed
 
@@ -158,11 +164,8 @@ wc -l analyses/peaks.analysis/peaks.outside.genes.*.ATACseq.bed
  32795 analyses/peaks.analysis/peaks.outside.genes.stomach.ATACseq.bed
  68101 total
 
-#################################################################
 
-############################################################################################################################################
-### 5.1 Create a folder regulatory_elements inside epigenomics_uvic. This will be the folder where you store all your subsequent results. ##
-############################################################################################################################################
+## 5.1 Create a folder regulatory_elements inside epigenomics_uvic. This will be the folder where you store all your subsequent results. 
 
 # move to folder epigenomics_uvic
 
