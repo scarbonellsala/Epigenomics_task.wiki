@@ -121,6 +121,7 @@ And we will obtain:
 <img width="1291" alt="ATAC_md5sum" src="https://user-images.githubusercontent.com/75372182/230788249-b0edb1e6-97d2-4664-8861-01a9594f5642.png">
 
 
+### Annotation:
 
 Now we need the annotation files, which will need to be the same GENCODE annotation version used by ENCODE to analyse the data.
 
@@ -169,7 +170,17 @@ while read filename tissue; do
 done
 ```
 
-to report the ATAC-seq peaks in the promoter regions we do:
+Output files are:
+
+```
+head analyses/peaks.analysis/promoters.with.peaks.*.ATACseq.bed
+```
+
+<img width="1365" alt="head_promoters_with_peaks" src="https://user-images.githubusercontent.com/75372182/230788830-2ab9c099-b44c-4487-97c1-d7a04d49c3a2.png">
+
+
+
+Finally, to report the ATAC-seq peaks in the promoter regions we do:
 
 ```
 wc -l analyses/peaks.analysis/promoters.with.peaks.*.ATACseq.bed
@@ -178,9 +189,8 @@ wc -l analyses/peaks.analysis/promoters.with.peaks.*.ATACseq.bed
 And we get:
 
 
-47871 analyses/peaks.analysis/promoters.with.peaks.sigmoid_colon.ATACseq.bed
-44749 analyses/peaks.analysis/promoters.with.peaks.stomach.ATACseq.bed
-92620 total
+<img width="1369" alt="promoters_with_peaks" src="https://user-images.githubusercontent.com/75372182/230788545-1c729d18-1e97-4af8-b2b8-78de3be65ebf.png">
+
 
 
 Sumariszing we have: **47871** ATAC-seq peaks in the promoter regions for **Sigmoid Colon** and **44749** for **Stomach** sample.
