@@ -260,8 +260,8 @@ sort -k2,2 -k1,1r |\
 sort -k2,2 -u > analyses/H3K27ac.bigBed.peaks.ids.txt
 
 cut -f1 analyses/H3K27ac.bigBed.peaks.ids.txt |\
-while read filename; do \
-  wget -P data/bigBed.files "https://www.encodeproject.org/files/$filename/@@download/$filename.bigBed" \
+while read filename; do
+  wget -P data/bigBed.files "https://www.encodeproject.org/files/$filename/@@download/$filename.bigBed"\
 done
 ```
 
@@ -278,7 +278,7 @@ sort -k2,2 -k1,1r |\
 sort -k2,2 -u > analyses/H3K4me1.bigBed.peaks.ids.txt
 
 cut -f1 analyses/H3K4me1.bigBed.peaks.ids.txt |\
-while read filename; do\
+while read filename; do
   wget -P data/bigBed.files "https://www.encodeproject.org/files/$filename/@@download/$filename.bigBed"\
 done
 ```
@@ -288,10 +288,8 @@ And with the following command, we get the bidBed peaks ids:
 cat analyses/*.bigBed.peaks.ids.txt
 ```
 
-ENCFF872UHN	sigmoid_colon	H3K27ac-human
-ENCFF977LBD	stomach	H3K27ac-human
-ENCFF724ZOF	sigmoid_colon	H3K4me1-human
-ENCFF844XRN	stomach	H3K4me1-human
+<img width="507" alt="bigBed" src="https://user-images.githubusercontent.com/75372182/230789475-2c1669a9-7c54-4890-b79e-22469e118b40.png">
+
 
 
 As we did before check their integrity by verifying their MD5 hash (digital fingerprint of the file)
@@ -301,17 +299,6 @@ head -1 ../ChIP-seq/metadata.tsv | awk 'BEGIN{FS=OFS="\t"}{for (i=1;i<=NF;i++){p
 ```
 
 Check MD5 by doing:
-
-```
-for file_type in bigBed; do \
-   ../bin/selectRows.sh <(cut -f1 analyses/"$file_type".*.txt) ../ChIP-seq/metadata.tsv |\
-cut -f1,46 > data/"$file_type".files/md5sum.txt; cat data/"$file_type".files/md5sum.txt |\ 
-while read filename original_md5sum; do\ 
-   md5sum data/"$file_type".files/"$filename"."$file_type" |\ 
-awk -v filename="$filename" -v original_md5sum="$original_md5sum" 'BEGIN{FS=" "; OFS="\t"}{print filename, original_md5sum, $1}'; done > tmp; mv tmp data/"$file_type".files/md5sum.txt;  awk '$2!=$3' data/"$file_type".files/md5sum.txt;\ 
-done
-```
-### duplicate code !!!
 
 ```
 for file_type in bigBed; do
@@ -341,11 +328,7 @@ cat data/bigBed.files/md5sum.txt
 
 And we get:
 
-
-ENCFF977LBD	be29636550527e36c4755ea036531e75	be29636550527e36c4755ea036531e75
-ENCFF844XRN	de679228721fb4055aa1f657c77c21a6	de679228721fb4055aa1f657c77c21a6
-ENCFF724ZOF	c87fefbf41de3d291fa1d340a26627f5	c87fefbf41de3d291fa1d340a26627f5
-ENCFF872UHN	2207b7b3378df7776e7ecdc2aa1a5de0	2207b7b3378df7776e7ecdc2aa1a5de0
+<img width="982" alt="md5sum2" src="https://user-images.githubusercontent.com/75372182/230789641-2c347743-6dc3-4018-a817-71f06338bcce.png">
 
 
 Convert bigBed files of H3K27ac AND H3K4me1 peaks to BED files with the bigBedToBed command
