@@ -118,7 +118,7 @@ cat md5sum.txt
 
 And we will obtain:
 
-<img width="1291" alt="ATAC_md5sum" src="https://user-images.githubusercontent.com/75372182/230788249-b0edb1e6-97d2-4664-8861-01a9594f5642.png">
+<img width="1274" alt="ATAC_md5sum" src="https://user-images.githubusercontent.com/75372182/230788885-faa4d28c-a32b-4b5c-b721-dfd963750c3a.png">
 
 
 ### Annotation:
