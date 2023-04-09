@@ -205,7 +205,7 @@ cat annotation/gencode.v24.protein.coding.gene.body.bed annotation/gencode.v24.p
 
 ```
 cut -f-2 analyses/bigBed.peaks.ids.txt |\
-   while read filename tissue; do\
+   while read filename tissue; do
      bedtools intersect -a data/bed.files/"$filename".bed -b annotation/gencode.v24.genes-promoters.bed -v > analyses/peaks.analysis/peaks.outside.genes."$tissue".ATACseq.bed\
 done
 ```
@@ -222,9 +222,9 @@ wc -l analyses/peaks.analysis/peaks.outside.genes.*.ATACseq.bed
 ```
 And we get:
 
-35306 analyses/peaks.analysis/peaks.outside.genes.sigmoid_colon.ATACseq.bed
-32795 analyses/peaks.analysis/peaks.outside.genes.stomach.ATACseq.bed
-68101 total
+<img width="1370" alt="peaks_outside_genes" src="https://user-images.githubusercontent.com/75372182/230789082-5778b0b0-b769-4a01-a877-82fc97a46319.png">
+
+
 
 Sumariszing we have: **35306** ATAC-seq peaks outside genes for **Sigmoid Colon** and **32795** for **Stomach** sample.
 
