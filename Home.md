@@ -11,7 +11,7 @@ And we prepare directories to store the results of the analyses using the same s
 
 ATAC-Seq, which stays for The **A**ssay for **T**ransposase-**A**ccessible **C**hromatin with sequencing, is a popular method for determining chromatin accessibility across the genome. The ATAC-Seq allows us to sequence regions of open chromatin, elucidating how chromatin packaging and other factors may affect gene expression. The method can help identify promoter regions and potential enhancers and silencers. 
 
-The objective of this practice is to identify regulatory regions. The task is divided into 2 sections:
+The goal of this practice is to identify regulatory regions using ATAC-Seq data. The task is divided into 2 sections:
 
 1. **EN‐TEx ATAC‐seq data analysis:** 
 
