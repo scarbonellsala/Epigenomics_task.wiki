@@ -642,6 +642,10 @@ median(regulatoryElements.genes.distances$V3)
 [1] 37874.5
 ```
 
+Results are summarized in the following table:
+
+<img width="572" alt="table" src="https://user-images.githubusercontent.com/75372182/230795913-4e32e3da-db48-461b-b840-717c0dea9e5e.png">
+
 
 
 
