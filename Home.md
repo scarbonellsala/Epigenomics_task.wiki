@@ -603,7 +603,7 @@ done
 
 ## 7. Use R to compute the mean and the median of the distances stored in regulatoryElements.genes.distances.tsv
 
-In R
+With the 3 obtained `regulatoryElements.genes.distances.tsv` files we load the data in R and we obtain the mean and the median of the distances
 
 load data:
 
