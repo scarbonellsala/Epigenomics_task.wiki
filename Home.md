@@ -1,12 +1,3 @@
-# Set up the environment 
-
-We start running the following docker container:
-
-```
-sudo docker run -v /Users/scarbonell/Desktop/Epigenomics:/Users/scarbonell/Desktop/Epigenomics -w /Users/scarbonell/Desktop/Epigenomics --rm -it dgarrimar/epigenomics_course
-```
-And we prepare directories to store the results of the analyses using the same structure we used for ChIP-seq analysis. For more details see [here](https://github.com/bborsari/epigenomics_uvic/wiki/3.1.-EN%E2%80%90TEx-ChIP%E2%80%90seq-data:-how-to-navigate-the-portal-and-run-the-chipnf-pipeline#12-prepare-directories-to-store-the-results-of-your-analyses).
-
 # Background and objectives
 
 **ATAC-Seq**, **A**ssay for **T**ransposase-**A**ccessible **C**hromatin with sequencing, is a popular method for determining chromatin accessibility across the genome. The ATAC-Seq allows us to sequence regions of open chromatin, elucidating how chromatin packaging and other factors may affect gene expression. The method can help identify promoter regions and potential enhancers and silencers. 
@@ -21,19 +12,30 @@ In this section, we will use 2 different tissues (stomach and sigmoid_colon) fro
 
 Next, we will use the ATAC-seq peaks obtained in the previous section to build a catalogue of distal regulatory regions.
 
+
+# Set up the environment 
+
+We start running the following docker container:
+
+```
+sudo docker run -v /Users/scarbonell/Desktop/Epigenomics:/Users/scarbonell/Desktop/Epigenomics -w /Users/scarbonell/Desktop/Epigenomics --rm -it dgarrimar/epigenomics_course
+```
+We prepare directories to store the results of the analyses using the same structure we used for ChIP-seq analysis. For more details see [here](https://github.com/bborsari/epigenomics_uvic/wiki/3.1.-EN%E2%80%90TEx-ChIP%E2%80%90seq-data:-how-to-navigate-the-portal-and-run-the-chipnf-pipeline#12-prepare-directories-to-store-the-results-of-your-analyses).
+
+
 # EN‐TEx ATAC‐seq data: downstream analyses
 
 In this section, we will generate the ATAC-seq peaks which correspond to regions of open chromatin, which will allow us to identify regulatory regions. 
 
-Move to ATAC-seq working directory
+
+```
+mkdir ATAC-seq
+```
+
+Download ENCODE ATAC-seq metadata from EN-TEx donor 2. To obtain the ATAC-seq ENCODE data we need to generate ATAC-seq peaks we'll follow the same procedure described in [How to navigate the ENCODE portal](https://github.com/bborsari/epigenomics_uvic/wiki/3.1.-EN%E2%80%90TEx-ChIP%E2%80%90seq-data:-how-to-navigate-the-portal-and-run-the-chipnf-pipeline#21-how-to-navigate-the-encode-portal). And finally, we run:
 
 ```
 cd ATAC-seq
-```
-
-Download ENCODE ATAC-seq metadata from EN-TEx donor 2. To obtain the ATAC-seq ENCODE data we need to generate ATAC-seq peaks we'll follow the same procedure described in [How to navigate the ENCODE portal](https://github.com/bborsari/epigenomics_uvic/wiki/3.1.-EN%E2%80%90TEx-ChIP%E2%80%90seq-data:-how-to-navigate-the-portal-and-run-the-chipnf-pipeline#21-how-to-navigate-the-encode-portal). And finally we run:
-
-```
 ../bin/download.metadata.sh "https://www.encodeproject.org/metadata/?replicates.library.biosample.donor.uuid=d370683e-81e7-473f-8475-7716d027849b&status=released&status=submitted&status=in+progress&assay_slims=DNA+accessibility&assay_title=ATAC-seq&biosample_ontology.term_name=sigmoid+colon&biosample_ontology.term_name=stomach&type=Experiment"
 ```
 
@@ -41,16 +43,13 @@ Explore the structure of the metadata file by having a look at the header and wi
 
 ```
 head -1 metadata.tsv
-
 head -1 metadata.tsv | awk 'BEGIN{FS=OFS="\t"}{for (i=1;i<=NF;i++){print $i, i}}'
 ```
 
 Inside epigenomics_uvic/ATAC-seq create the folders analyses data/bigBed.files to store the data
 
 ```
-mkdir analyses
-
-mkdir -p data/bigBed.files        #with -p we create the root folder if not present
+mkdir -p analyses data/bigBed.files
 ```
 
 Parse the metadata.tsv file to retrieve bigBed ATAC-seq data: 
@@ -71,7 +70,7 @@ with:
 cat analyses/bigBed.peaks.ids.txt
 ```
 
-we will get ATAC-seq bigBed ID for sigmoid_colon (ENCFF287UHP) and  stomach (ENCFF762IFP)
+we will see the ATAC-seq bigBed ID for sigmoid_colon (ENCFF287UHP) and  stomach (ENCFF762IFP)
 
 With the ID we can download them from ENCODE portal by doing: 
 
@@ -83,12 +82,7 @@ done
 ```
 
 Check their integrity by verifying their MD5 hash (digital fingerprint of the file)
-
-```
-head -1 metadata.tsv | awk 'BEGIN{FS=OFS="\t"}{for (i=1;i<=NF;i++){print $i, i}}' ### MD5 is column 46
-```
-
-Check MD5 by doing:
+Check the integrity of the files by verifying their MD5 hash in column 46:
 
 ```
 for file_type in bigBed; do
@@ -143,10 +137,7 @@ Convert bigBed files of ATAC-seq peaks to BED files with the bigBedToBed command
 
 ```
 mkdir data/bed.files
-```
-And then using `bigBedToBed`:
 
-```
 cut -f1 analyses/bigBed.peaks.ids.txt |\
 while read filename; do
   bigBedToBed data/bigBed.files/"$filename".bigBed data/bed.files/"$filename".bed
@@ -201,9 +192,7 @@ Combine the 2 bed files:
 
 ```
 cat annotation/gencode.v24.protein.coding.gene.body.bed annotation/gencode.v24.protein.coding.non.redundant.TSS.bed > gencode.v24.genes-promoters.bed
-```
 
-```
 cut -f-2 analyses/bigBed.peaks.ids.txt |\
    while read filename tissue; do
      bedtools intersect -a data/bed.files/"$filename".bed -b annotation/gencode.v24.genes-promoters.bed -v > analyses/peaks.analysis/peaks.outside.genes."$tissue".ATACseq.bed\
