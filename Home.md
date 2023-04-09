@@ -9,7 +9,7 @@ And we prepare directories to store the results of the analyses using the same s
 
 # Background and objectives:
 
-ATAC-Seq, which stays for The **A**ssay for **T**ransposase-**A**ccessible **C**hromatin with sequencing, is a popular method for determining chromatin accessibility across the genome. The ATAC-Seq allows us to sequence regions of open chromatin, elucidating how chromatin packaging and other factors may affect gene expression. The method can help identify promoter regions and potential enhancers and silencers. 
+**ATAC-Seq**, **A**ssay for **T**ransposase-**A**ccessible **C**hromatin with sequencing, is a popular method for determining chromatin accessibility across the genome. The ATAC-Seq allows us to sequence regions of open chromatin, elucidating how chromatin packaging and other factors may affect gene expression. The method can help identify promoter regions and potential enhancers and silencers. 
 
 The goal of this practice is to identify regulatory regions using ATAC-Seq data. The task is divided into 2 sections:
 
@@ -23,7 +23,7 @@ Next, we will use the ATAC-seq peaks obtained in the previous section to build a
 
 # EN‐TEx ATAC‐seq data: downstream analyses
 
-The ATAC-seq peaks correspond to regions of open chromatin and will allow us to identify regulatory regions. 
+In this section, we will generate the ATAC-seq peaks which correspond to regions of open chromatin, which will allow us to identify regulatory regions. 
 
 Move to ATAC-seq working directory
 
@@ -31,13 +31,11 @@ Move to ATAC-seq working directory
 cd ATAC-seq
 ```
 
-Download ENCODE ATAC-seq metadata from EN-TEx donor 2. To obtain the ATAC-seq ENCODE data to generate ATAC-seq peaks we'll follow the same procedure described in [How to navigate the ENCODE portal](https://github.com/bborsari/epigenomics_uvic/wiki/3.1.-EN%E2%80%90TEx-ChIP%E2%80%90seq-data:-how-to-navigate-the-portal-and-run-the-chipnf-pipeline#21-how-to-navigate-the-encode-portal). And finally we run:
-
+Download ENCODE ATAC-seq metadata from EN-TEx donor 2. To obtain the ATAC-seq ENCODE data we need to generate ATAC-seq peaks we'll follow the same procedure described in [How to navigate the ENCODE portal](https://github.com/bborsari/epigenomics_uvic/wiki/3.1.-EN%E2%80%90TEx-ChIP%E2%80%90seq-data:-how-to-navigate-the-portal-and-run-the-chipnf-pipeline#21-how-to-navigate-the-encode-portal). And finally we run:
 
 ```
 ../bin/download.metadata.sh "https://www.encodeproject.org/metadata/?replicates.library.biosample.donor.uuid=d370683e-81e7-473f-8475-7716d027849b&status=released&status=submitted&status=in+progress&assay_slims=DNA+accessibility&assay_title=ATAC-seq&biosample_ontology.term_name=sigmoid+colon&biosample_ontology.term_name=stomach&type=Experiment"
 ```
-
 
 Explore the structure of the metadata file by having a look at the header and with awk find the field we are interested in
 
@@ -52,18 +50,18 @@ Inside epigenomics_uvic/ATAC-seq create the folders analyses data/bigBed.files t
 ```
 mkdir analyses
 
-mkdir -p data/bigBed.files #with -p we create the root folder if not present
+mkdir -p data/bigBed.files        #with -p we create the root folder if not present
 ```
 
 Parse the metadata.tsv file to retrieve bigBed ATAC-seq data: 
 
 ```
-grep -F ATAC-seq metadata.tsv | \
-grep -F "bigBed_narrowPeak" | \
-grep -F "pseudoreplicated_peaks" | \
+grep -F ATAC-seq metadata.tsv |\
+grep -F "bigBed_narrowPeak" |\
+grep -F "pseudoreplicated_peaks" |\
 grep -F "GRCh38" | \
-awk 'BEGIN{FS=OFS="\t"}{print , 1, 3}' | #With awk we select columns: File_accession, Biosample_term_name and Experiment_target
-sort -k2,2 -k1,1r | \
+awk 'BEGIN{FS=OFS="\t"}{print , 1, 3}' |        #With awk we select columns: File_accession, Biosample_term_name and Experiment_target\
+sort -k2,2 -k1,1r |\
 sort -k2,2 -u > analyses/bigBed.peaks.ids.txt 
 ```
 
@@ -78,7 +76,7 @@ we will get ATAC-seq bigBed ID for sigmoid_colon (ENCFF287UHP) and  stomach (ENC
 With the ID we can download them from ENCODE portal by doing: 
 
 ```
-cut -f1 analyses/bigBed.peaks.ids.txt | \
+cut -f1 analyses/bigBed.peaks.ids.txt |\
 while read filename; do \
   wget -P data/bigBed.files "https://www.encodeproject.org/files/$filename/@@download/$filename.bigBed"; \ 
 done
