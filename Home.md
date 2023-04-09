@@ -7,7 +7,7 @@ sudo docker run -v /Users/scarbonell/Desktop/Epigenomics:/Users/scarbonell/Deskt
 ```
 And we prepare directories to store the results of the analyses using the same structure we used for ChIP-seq analysis. For more details see [here](https://github.com/bborsari/epigenomics_uvic/wiki/3.1.-EN%E2%80%90TEx-ChIP%E2%80%90seq-data:-how-to-navigate-the-portal-and-run-the-chipnf-pipeline#12-prepare-directories-to-store-the-results-of-your-analyses).
 
-# Background and objectives:
+# Background and objectives
 
 **ATAC-Seq**, **A**ssay for **T**ransposase-**A**ccessible **C**hromatin with sequencing, is a popular method for determining chromatin accessibility across the genome. The ATAC-Seq allows us to sequence regions of open chromatin, elucidating how chromatin packaging and other factors may affect gene expression. The method can help identify promoter regions and potential enhancers and silencers. 
 
@@ -369,26 +369,23 @@ while read filename tissue; do
 done
 ```
 
+Using head we inspect the obtained files:
+
+<img width="1229" alt="head1" src="https://user-images.githubusercontent.com/75372182/230790086-47243c88-9532-4221-bc48-1e22b5a2da89.png">
+<img width="1240" alt="head2" src="https://user-images.githubusercontent.com/75372182/230790089-af9737e3-707d-4839-80d5-c063541187f0.png">
+
+
 And we obtain peaks in the regulatory regions by tissue for each histone mark (H3K27ac and H3K4me1)
 
 ```
-wc -l analyses/peaks.analysis/regulatory.regions.peaks.*.bed
+wc -l analyses/peaks.analysis/regulatory.regions.peaks.H*.bed
 ```
 
+<img width="763" alt="regulatory_regions_peaks" src="https://user-images.githubusercontent.com/75372182/230790136-da5c0311-d1f0-464c-a4d6-f048f3cf81f9.png">
 
-14871 analyses/peaks.analysis/regulatory.regions.peaks.sigmoid_colon.H3K27ac.bed
-25201 analyses/peaks.analysis/regulatory.regions.peaks.sigmoid_colon.H3K4me1.bed
-14502 analyses/peaks.analysis/regulatory.regions.peaks.stomach.H3K27ac.bed
-13712 analyses/peaks.analysis/regulatory.regions.peaks.stomach.H3K4me1.bed
-68286 total
 
-Now we will merge peaks of 2 histone marks by tissue. 
 
-```
-head analyses/peaks.analysis/regulatory.regions.peaks.*.bed 
-```
-
-We need to sort unique 
+Now we will merge peaks of 2 histone marks by tissue. We need to sort unique 
 
 ### SIGMOID COLON
 
@@ -404,16 +401,13 @@ analyses/peaks.analysis/regulatory.regions.peaks.stomach.bed
 ```
 
 ```
-wc -l analyses/peaks.analysis/regulatory.regions.peaks.*.bed
+wc -l analyses/peaks.analysis/regulatory.regions.peaks.sigmoid_colon.bed | analyses/peaks.analysis/regulatory.regions.peaks.stomach.bed
 ```
+we obtain: 
 
+* 40072 regulatory regions peaks in sigmoid colon 
 
-14871 analyses/peaks.analysis/regulatory.regions.peaks.sigmoid_colon.H3K27ac.bed
-25201 analyses/peaks.analysis/regulatory.regions.peaks.sigmoid_colon.H3K4me1.bed
-40072 analyses/peaks.analysis/regulatory.regions.peaks.sigmoid_colon.bed
-14502 analyses/peaks.analysis/regulatory.regions.peaks.stomach.H3K27ac.bed
-13712 analyses/peaks.analysis/regulatory.regions.peaks.stomach.H3K4me1.bed
-28214 analyses/peaks.analysis/regulatory.regions.peaks.stomach.bed
+* 28214 regulatory regions peaks in stomach
 
 
 Regions marked with ATAC-seq & Histone marks (H3K27ac AND H3K4me1) by tissue:
@@ -424,9 +418,7 @@ Remember from ATAC-seq analysis:
 wc -l ../ATAC-seq/analyses/peaks.analysis/peaks.outside.genes.*.ATACseq.bed
 ```
 
-35306 ../ATAC-seq/analyses/peaks.analysis/peaks.outside.genes.sigmoid_colon.ATACseq.bed
-32795 ../ATAC-seq/analyses/peaks.analysis/peaks.outside.genes.stomach.ATACseq.bed
-68101 total
+<img width="975" alt="atac_peaks2" src="https://user-images.githubusercontent.com/75372182/230790766-10dcd79b-afa6-4597-8f22-cbbabfd04cc2.png">
 
 
 
@@ -445,15 +437,15 @@ bedtools intersect -a ../ATAC-seq/analyses/peaks.analysis/peaks.outside.genes.st
 wc -l analyses/peaks.analysis/distal.regulatory.elements.*.bed 
 ```
 
-
-21077 analyses/peaks.analysis/distal.regulatory.elements.sigmoid_colon.bed
-16172 analyses/peaks.analysis/distal.regulatory.elements.stomach.bed
-37249 total
+<img width="834" alt="distal regulatory elements" src="https://user-images.githubusercontent.com/75372182/230790884-fdaee31e-a5c4-4697-b92b-4358a2390f37.png">
 
 
 ```
 head analyses/peaks.analysis/distal.regulatory.elements.*.bed
 ```
+
+<img width="1245" alt="distal regulatory elements_head" src="https://user-images.githubusercontent.com/75372182/230790960-6fd5406b-8e9e-44bf-a1bc-25218b0109e9.png">
+
 
 ## 3. Focus on regulatory elements that are located on chromosome 1 (hint: to parse a file based on the value of a specific column, have a look at what we did here), and generate a file regulatory.elements.starts.tsv that contains the name of the regulatory region (i.e. the name of the original ATAC-seq peak) and the start (5') coordinate of the region.
 
