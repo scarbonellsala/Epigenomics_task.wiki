@@ -90,10 +90,6 @@ head -1 metadata.tsv | awk 'BEGIN{FS=OFS="\t"}{for (i=1;i<=NF;i++){print $i, i}}
 
 Check MD5 by doing:
 
-## check duplicate code!
-
-`for file_type in bigBed; do ../bin/selectRows.sh <(cut -f1 analyses/"$file_type".*.ids.txt) metadata.tsv | cut -f1,46 > data/"$file_type".files/md5sum.txt; cat data/"$file_type".files/md5sum.txt | while read filename original_md5sum; do md5sum data/"$file_type".files/"$filename"."$file_type" | awk -v filename="$filename" -v original_md5sum="$original_md5sum" 'BEGIN{FS=" "; OFS="\t"}{print filename, original_md5sum, }'; done > tmp; mv tmp data/"$file_type".files/md5sum.txt;  awk '!=' data/"$file_type".files/md5sum.txt; done`
-
 ```
 for file_type in bigBed; do
 
@@ -122,9 +118,11 @@ cat md5sum.txt
 
 And we will obtain:
 
-![md5sum](/Users/scarbonell/Desktop/Epigenomics/ATAC_md5sum.PNG)
+![md5sum](/Users/scarbonell/Desktop/Epigenomics/imatges/
+<img width="1291" alt="ATAC_md5sum" src="https://user-images.githubusercontent.com/75372182/230788249-b0edb1e6-97d2-4664-8861-01a9594f5642.png">
+ATAC_md5sum.PNG)
 
-######
+Now we need the annotation files, which will need to be the same GENCODE annotation version used by ENCODE to analyse the data.
 
 ```
 mkdir annotation
@@ -134,7 +132,7 @@ Annotation files needed (GENCODE annotation v24):
 * gencode.v24.protein.coding.non.redundant.TSS.bed (list of promoters, [-2 kb, +2 Kb] from TSS, of protein-coding genes) 
 * gencode.v24.protein.coding.gene.body.bed 
 
-Instead of downloading them again we can make a copy from ChIP-seq/annotation and move to the folder ATAC-seq/annotation
+Instead of downloading them again as we did [here](https://github.com/bborsari/epigenomics_uvic/wiki/3.2.-EN%E2%80%90TEx-ChIP%E2%80%90seq-data:-downstream-analyses#21-which-gencode-version-do-i-need) we can make a copy from ChIP-seq/annotation and move to the folder ATAC-seq/annotation
 
 ```
 cp /Users/scarbonell/Desktop/Epigenomics/epigenomics_uvic/ChIP-seq/annotation/{gencode.v24.protein.coding.non.redundant.TSS.bed,gencode.v24.protein.coding.gene.body.bed} /Users/scarbonell/Desktop/Epigenomics/epigenomics_uvic/ATAC-seq/annotation
@@ -148,7 +146,7 @@ mkdir data/bed.files
 And then using `bigBedToBed`:
 
 ```
-cut -f1 analyses/bigBed.peaks.ids.txt |
+cut -f1 analyses/bigBed.peaks.ids.txt |\
 while read filename; do
   bigBedToBed data/bigBed.files/"$filename".bigBed data/bed.files/"$filename".bed
 done
@@ -166,7 +164,7 @@ mkdir analyses/peaks.analysis
 
 ```
 cut -f-2 analyses/bigBed.peaks.ids.txt |\
-while read filename tissue; do\ 
+while read filename tissue; do 
   bedtools intersect -a data/bed.files/"$filename".bed -b annotation/gencode.v24.protein.coding.non.redundant.TSS.bed -u > analyses/peaks.analysis/promoters.with.peaks."$tissue".ATACseq.bed\
 done
 ```
@@ -178,6 +176,7 @@ wc -l analyses/peaks.analysis/promoters.with.peaks.*.ATACseq.bed
 ```
 
 And we get:
+
 
 47871 analyses/peaks.analysis/promoters.with.peaks.sigmoid_colon.ATACseq.bed
 44749 analyses/peaks.analysis/promoters.with.peaks.stomach.ATACseq.bed
