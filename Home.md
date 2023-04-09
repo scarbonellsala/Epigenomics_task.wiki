@@ -1,11 +1,29 @@
+# Set up the environment 
 
-
-# EN‐TEx ATAC‐seq data: downstream analyses
+We start running the following docker container:
 
 ```
 sudo docker run -v /Users/scarbonell/Desktop/Epigenomics:/Users/scarbonell/Desktop/Epigenomics -w /Users/scarbonell/Desktop/Epigenomics --rm -it dgarrimar/epigenomics_course
 ```
+And we prepare directories to store the results of the analyses using the same structure we used for ChIP-seq analysis. For more details see here (link wiki Beatrice).
 
+# Background and objectives:
+
+ATAC-Seq, which stays for The **A**ssay for **T**ransposase-**A**ccessible **C**hromatin with sequencing, is a popular method for determining chromatin accessibility across the genome. The ATAC-Seq allows us to sequence regions of open chromatin, elucidating how chromatin packaging and other factors may affect gene expression. The method can help identify promoter regions and potential enhancers and silencers. 
+
+The objective of this practice is to identify regulatory regions. The task is divided into 2 sections:
+
+1. **EN‐TEx ATAC‐seq data analysis:** 
+
+In this section, we will use 2 different tissues (stomach and sigmoid_colon) from EN-TEX individual 2 to obtain a set of ATAC-seq peaks in these 2 tissues that lie outside gene coordinates.
+ 
+2. Distal regulatory activity: 
+
+In this second section 
+
+# EN‐TEx ATAC‐seq data: downstream analyses
+
+ATAC-seq peaks correspond to regions of open chromatin and will allow us to identify regulatory regions.
 
 Move to ATAC-seq working directory
 
