@@ -101,7 +101,7 @@ for file_type in bigBed; do
   while read filename original_md5sum; do
     md5sum data/"$file_type".files/"$filename"."$file_type" |\
     awk -v filename="$filename" -v original_md5sum="$original_md5sum" 'BEGIN{FS=" "; OFS="\t"}{print filename, original_md5sum, }' 
-  done > tmp\ 
+  done > tmp 
   mv tmp data/"$file_type".files/md5sum.txt
 
   # make sure there are no files for which original and computed MD5 hashes differ
@@ -449,6 +449,8 @@ head analyses/peaks.analysis/distal.regulatory.elements.*.bed
 
 ## 3. Focus on regulatory elements that are located on chromosome 1 (hint: to parse a file based on the value of a specific column, have a look at what we did here), and generate a file regulatory.elements.starts.tsv that contains the name of the regulatory region (i.e. the name of the original ATAC-seq peak) and the start (5') coordinate of the region.
 
+We code to generate 2 file regulatory.elements.starts.tsv, one for each tissue and also regulatory.elements.starts.tsv for the 2 tissues together.
+
 ### SIGMOID COLON
 
 ```
@@ -461,14 +463,17 @@ awk 'BEGIN{FS=OFS="\t"} $1=="chr1" {print $4,$2}' analyses/peaks.analysis/distal
 awk 'BEGIN{FS=OFS="\t"} $1=="chr1" {print $4,$2}' analyses/peaks.analysis/distal.regulatory.elements.stomach.bed > stomach.regulatory.elements.starts.tsv
 ```
 
-```
-wc -l analyses/peaks.analysis/*.regulatory.elements.starts.tsv
-```
+The head of the output files:
+
+<img width="610" alt="regulatory elements starts tsv1_head" src="https://user-images.githubusercontent.com/75372182/230791560-4c1e80cb-ae9e-4221-b561-ecf5f86e8c9b.png">
 
 
-2200 sigmoid_colon.regulatory.elements.starts.tsv
-1808 stomach.regulatory.elements.starts.tsv
-4008 total
+```
+wc -l *.regulatory.elements.starts.tsv
+```
+
+<img width="564" alt="regulatory elements starts tsv1" src="https://user-images.githubusercontent.com/75372182/230791423-4dcc706f-3b65-4aad-a29f-3df1e56eb73c.png">
+
 
 
 ### ALL TOGETHER
@@ -479,7 +484,9 @@ cat sigmoid_colon.regulatory.elements.starts.tsv stomach.regulatory.elements.sta
 wc -l regulatory.elements.starts.tsv
 ```
 
-4008 regulatory.elements.starts.tsv (matches with number above)
+<img width="401" alt="regulatory elements starts tsv2" src="https://user-images.githubusercontent.com/75372182/230791439-db2eff7a-2589-4870-a068-b5d59d593577.png">
+
+We get 4008 which matches with the number above
 
 
 
