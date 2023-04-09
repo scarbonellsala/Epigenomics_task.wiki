@@ -646,5 +646,5 @@ Mean and median results are summarized in the following table:
 
 <img width="572" alt="table" src="https://user-images.githubusercontent.com/75372182/230795913-4e32e3da-db48-461b-b840-717c0dea9e5e.png">
 
-According to the mean and median values, the distances to the regulatory elements are bigger for Sigmoid colon than for Stomach. 
+According to the mean and median values, the distances to the regulatory elements are bigger for Sigmoid colon than for Stomach. We also observe huge differences between the mean and the median in both tissues, this can be caused by the presence of several extreme values (outliers) that are affecting the mean value. 
 
