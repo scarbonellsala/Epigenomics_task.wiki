@@ -642,10 +642,9 @@ median(regulatoryElements.genes.distances$V3)
 [1] 37874.5
 ```
 
-Results are summarized in the following table:
+Mean and median results are summarized in the following table:
 
 <img width="572" alt="table" src="https://user-images.githubusercontent.com/75372182/230795913-4e32e3da-db48-461b-b840-717c0dea9e5e.png">
 
-
-
+According to the mean and median values, the distances to the regulatory elements are bigger for Sigmoid colon than for Stomach. 
 
