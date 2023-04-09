@@ -120,6 +120,8 @@ And we will obtain:
 
 <img width="1291" alt="ATAC_md5sum" src="https://user-images.githubusercontent.com/75372182/230788249-b0edb1e6-97d2-4664-8861-01a9594f5642.png">
 
+
+
 Now we need the annotation files, which will need to be the same GENCODE annotation version used by ENCODE to analyse the data.
 
 ```
