@@ -77,7 +77,7 @@ With the ID we can download them from ENCODE portal by doing:
 
 ```
 cut -f1 analyses/bigBed.peaks.ids.txt |\
-while read filename; do \
+while read filename; do
   wget -P data/bigBed.files "https://www.encodeproject.org/files/$filename/@@download/$filename.bigBed"; \ 
 done
 ```
@@ -95,14 +95,14 @@ Check MD5 by doing:
 `for file_type in bigBed; do ../bin/selectRows.sh <(cut -f1 analyses/"$file_type".*.ids.txt) metadata.tsv | cut -f1,46 > data/"$file_type".files/md5sum.txt; cat data/"$file_type".files/md5sum.txt | while read filename original_md5sum; do md5sum data/"$file_type".files/"$filename"."$file_type" | awk -v filename="$filename" -v original_md5sum="$original_md5sum" 'BEGIN{FS=" "; OFS="\t"}{print filename, original_md5sum, }'; done > tmp; mv tmp data/"$file_type".files/md5sum.txt;  awk '!=' data/"$file_type".files/md5sum.txt; done`
 
 ```
-for file_type in bigBed; do\
+for file_type in bigBed; do
 
   # retrieve original MD5 hash from the metadata
   ../bin/selectRows.sh <(cut -f1 analyses/"$file_type".*.ids.txt) metadata.tsv | cut -f1,46 > data/"$file_type".files/md5sum.txt
 
   # compute MD5 hash on the downloaded files
   cat data/"$file_type".files/md5sum.txt |\
-  while read filename original_md5sum; do\
+  while read filename original_md5sum; do
     md5sum data/"$file_type".files/"$filename"."$file_type" |\
     awk -v filename="$filename" -v original_md5sum="$original_md5sum" 'BEGIN{FS=" "; OFS="\t"}{print filename, original_md5sum, }' 
   done > tmp\ 
@@ -122,10 +122,7 @@ cat md5sum.txt
 
 And we will obtain:
 
-
-ENCFF762IFP	f6a97407b6ba4697108e74451fb3eaf4	f6a97407b6ba4697108e74451fb3eaf4
-ENCFF287UHP	46f2ae76779da5be7de09b63d5c2ceb9	46f2ae76779da5be7de09b63d5c2ceb9
-
+![md5sum](/Users/scarbonell/Desktop/Epigenomics/ATAC_md5sum.PNG)
 
 ######
 
