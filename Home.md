@@ -5,7 +5,7 @@ We start running the following docker container:
 ```
 sudo docker run -v /Users/scarbonell/Desktop/Epigenomics:/Users/scarbonell/Desktop/Epigenomics -w /Users/scarbonell/Desktop/Epigenomics --rm -it dgarrimar/epigenomics_course
 ```
-And we prepare directories to store the results of the analyses using the same structure we used for ChIP-seq analysis. For more details see here (link wiki Beatrice).
+And we prepare directories to store the results of the analyses using the same structure we used for ChIP-seq analysis. For more details see [here](https://github.com/bborsari/epigenomics_uvic/wiki/3.1.-EN%E2%80%90TEx-ChIP%E2%80%90seq-data:-how-to-navigate-the-portal-and-run-the-chipnf-pipeline#12-prepare-directories-to-store-the-results-of-your-analyses).
 
 # Background and objectives:
 
@@ -23,7 +23,7 @@ Next, we will use the ATAC-seq peaks obtained in the previous section to build a
 
 # EN‐TEx ATAC‐seq data: downstream analyses
 
-The ATAC-seq peaks correspond to regions of open chromatin and will allow us to identify regulatory regions.
+The ATAC-seq peaks correspond to regions of open chromatin and will allow us to identify regulatory regions. 
 
 Move to ATAC-seq working directory
 
@@ -31,14 +31,15 @@ Move to ATAC-seq working directory
 cd ATAC-seq
 ```
 
-Download ENCODE ATAC-seq metadata 
+Download ENCODE ATAC-seq metadata from EN-TEx donor 2. To obtain the ATAC-seq ENCODE data to generate ATAC-seq peaks we'll follow the same procedure described in [How to navigate the ENCODE portal](https://github.com/bborsari/epigenomics_uvic/wiki/3.1.-EN%E2%80%90TEx-ChIP%E2%80%90seq-data:-how-to-navigate-the-portal-and-run-the-chipnf-pipeline#21-how-to-navigate-the-encode-portal). And finally we run:
+
 
 ```
 ../bin/download.metadata.sh "https://www.encodeproject.org/metadata/?replicates.library.biosample.donor.uuid=d370683e-81e7-473f-8475-7716d027849b&status=released&status=submitted&status=in+progress&assay_slims=DNA+accessibility&assay_title=ATAC-seq&biosample_ontology.term_name=sigmoid+colon&biosample_ontology.term_name=stomach&type=Experiment"
 ```
 
 
-Explore the structure of the metadata file by having a look at the header and with awk find the field are we interested in
+Explore the structure of the metadata file by having a look at the header and with awk find the field we are interested in
 
 ```
 head -1 metadata.tsv
