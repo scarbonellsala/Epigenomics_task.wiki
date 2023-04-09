@@ -506,14 +506,66 @@ awk 'BEGIN{FS=OFS="\t"} $1=="chr1" {if ($6=="+"){start=$2} else {start=$3}; prin
 
 This script takes as input two distinct arguments: 1) --input corresponds to the file gene.starts.tsv (i.e. the file you generated in Task #4); 2) --start corresponds to the 5' coordinate of a regulatory element. Complete the python script so that for a given coordinate --start the script returns the closest gene, the start of the gene and the distance of the regulatory element.
 
+The script completed:
+
+```
+#!/usr/bin/env python
+
+
+#************
+# LIBRARIES *
+#************
+
+import sys
+from optparse import OptionParser
+
+
+#*****************
+# OPTION PARSING *
+#*****************
+
+parser = OptionParser()
+parser.add_option("-i", "--input", dest="input")
+parser.add_option("-s", "--start", dest="start")
+options, args = parser.parse_args()
+
+open_input = open(options.input)
+enhancer_start = int(options.start)
+
+
+#********
+# BEGIN *
+#********
+
+x=1000000 # set maximum distance to 1 Mb
+selectedGene="" # initialize the gene as empty
+selectedGeneStart=0 # initialize the start coordinate of the gene as empty
+
+for line in open_input.readlines(): # for each line in the input file
+	gene, y = line.strip().split('\t') # split the line into two columns based on a tab 
+	position = int(y) # define a variable called position that correspond to the integer of the start of the gene
+	distance = abs(position - enhancer_start) # compute the absolute value of the difference between position and enhancer_start
+
+	if distance < x: # if this absolute value is lower than x
+		x = distance # this value will now be your current x
+		selectedGene = gene # save gene as selectedGene
+		selectedGeneStart = position # save position as selectedGeneStart
+
+print "\t".join([selectedGene, str(selectedGeneStart), str(x)])
+```
+
+To test the script is working we do:
+
 ```
 python ../bin/get.distance.py --input gene.starts.tsv --start 980000
 ```
 
+And we get as output the expected 
+
 ENSG00000187642.9	982093	2093
 
 
-## 6. For each regulatory element contained in the file regulatory.elements.starts.tsv, retrieve the closest gene and the distance to the closest gene using the python script you created above. Use the command below as a starting point: 
+## 6. For each regulatory element contained in the file regulatory.elements.starts.tsv, retrieve the closest gene and the distance to the closest gene using the python script you created above.  
 
 
 ### SIGMOID COLON
