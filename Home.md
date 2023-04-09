@@ -15,15 +15,15 @@ The objective of this practice is to identify regulatory regions. The task is di
 
 1. **EN‐TEx ATAC‐seq data analysis:** 
 
-In this section, we will use 2 different tissues (stomach and sigmoid_colon) from EN-TEX individual 2 to obtain a set of ATAC-seq peaks in these 2 tissues that lie outside gene coordinates.
+In this section, we will use 2 different tissues (stomach and sigmoid_colon) from EN-TEx donor 2 ATAC-seq data from ENCODE portal to obtain a set of ATAC-seq peaks in these 2 tissues that lie outside gene coordinates.
  
-2. Distal regulatory activity: 
+2. **Distal regulatory activity:** 
 
-In this second section 
+Next, we will use the ATAC-seq peaks obtained in the previous section to build a catalogue of distal regulatory regions.
 
 # EN‐TEx ATAC‐seq data: downstream analyses
 
-ATAC-seq peaks correspond to regions of open chromatin and will allow us to identify regulatory regions.
+The ATAC-seq peaks correspond to regions of open chromatin and will allow us to identify regulatory regions.
 
 Move to ATAC-seq working directory
 
