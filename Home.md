@@ -433,6 +433,7 @@ head analyses/peaks.analysis/distal.regulatory.elements.*.bed
 
 <img width="1245" alt="distal regulatory elements_head" src="https://user-images.githubusercontent.com/75372182/230790960-6fd5406b-8e9e-44bf-a1bc-25218b0109e9.png">
 
+
 And finally, we count how many distal regulatory elements we have for each tissue:
 
 ```
@@ -441,7 +442,9 @@ wc -l analyses/peaks.analysis/distal.regulatory.elements.*.bed
 
 <img width="834" alt="distal regulatory elements" src="https://user-images.githubusercontent.com/75372182/230790884-fdaee31e-a5c4-4697-b92b-4358a2390f37.png">
 
-Summarizing we observe **21077** distal regulatory elements in Sigmoid colon and **16172** in Stomach.
+
+In summary, we observe **21077** distal regulatory elements in the Sigmoid colon and **16172** in the Stomach.
+
 
 ## 3. Focus on regulatory elements that are located on chromosome 1 (hint: to parse a file based on the value of a specific column, have a look at what we did here), and generate a file regulatory.elements.starts.tsv that contains the name of the regulatory region (i.e. the name of the original ATAC-seq peak) and the start (5') coordinate of the region.
 
