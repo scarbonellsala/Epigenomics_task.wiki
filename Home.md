@@ -102,7 +102,7 @@ done
 We can double-check the files to be sure they are correct by doing:
 
 ```
-data/bigBed.files/md5sum.txt
+cat data/bigBed.files/md5sum.txt
 ```
 
 And we will obtain:
