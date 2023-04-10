@@ -218,6 +218,7 @@ Summarizing, we have **35306** ATAC-seq peaks outside genes for **Sigmoid Colon*
 Move to folder epigenomics_uvic
 
 ```
+cd ..
 mkdir regulatory_elements
 cd regulatory_elements
 ```
