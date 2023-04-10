@@ -278,6 +278,8 @@ cat analyses/*.bigBed.peaks.ids.txt
 <img width="507" alt="bigBed" src="https://user-images.githubusercontent.com/75372182/230789475-2c1669a9-7c54-4890-b79e-22469e118b40.png">
 
 
+### Checking files integrity
+
 
 As we did before check their integrity by verifying their MD5 hash (digital fingerprint of the file)
 
@@ -285,13 +287,13 @@ As we did before check their integrity by verifying their MD5 hash (digital fing
 head -1 ../ChIP-seq/metadata.tsv | awk 'BEGIN{FS=OFS="\t"}{for (i=1;i<=NF;i++){print $i, i}}' ### MD5 is column 46
 ```
 
-Check MD5 by doing:
+Check MD5 of H3K27ac and H3K4me1 by doing:
 
 ```
 for file_type in bigBed; do
 
   # retrieve original MD5 hash from the metadata
-  ../bin/selectRows.sh <(cut -f1 analyses/"$file_type".*.txt) ../ChIP-seq/metadata.tsv | cut -f1,46 > data/"$file_type".files/md5sum.txt
+  ../bin/selectRows.sh <(cut -f1 analyses//*."$file_type".*.ids.txt) ../ChIP-seq/metadata.tsv | cut -f1,46 > data/"$file_type".files/md5sum.txt
 
   # compute MD5 hash on the downloaded files 
   cat data/"$file_type".files/md5sum.txt |
