@@ -356,6 +356,8 @@ done
 
 Using head, we inspect the obtained files:
 
+head analyses/peaks.analysis/regulatory.regions.peaks.*.bed
+
 <img width="1229" alt="head1" src="https://user-images.githubusercontent.com/75372182/230790086-47243c88-9532-4221-bc48-1e22b5a2da89.png">
 <img width="1240" alt="head2" src="https://user-images.githubusercontent.com/75372182/230790089-af9737e3-707d-4839-80d5-c063541187f0.png">
 
