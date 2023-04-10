@@ -6,7 +6,7 @@ The goal of this practice is to identify regulatory regions using ATAC-Seq data.
 
 1. **EN‐TEx ATAC‐seq data analysis:** 
 
-In this section, we will use 2 different tissues (stomach and sigmoid_colon) from EN-TEx donor 2 ATAC-seq data from ENCODE portal to obtain a set of ATAC-seq peaks in these 2 tissues that lie outside gene coordinates.
+In this section, we will use two tissues (stomach and sigmoid_colon) from EN-TEx donor 2 ATAC-seq data from ENCODE portal to obtain a set of ATAC-seq peaks in these two tissues that lie outside gene coordinates.
  
 2. **Distal regulatory activity:** 
 
@@ -28,18 +28,16 @@ We prepare directories to store the results of the analyses using the same struc
 In this section, we will generate the ATAC-seq peaks which correspond to regions of open chromatin, which will allow us to identify regulatory regions. 
 
 
+Download ENCODE ATAC-seq metadata from EN-TEx donor 2. To obtain the ATAC-seq ENCODE data, we need to generate ATAC-seq peaks we will follow the same procedure described in [How to navigate the ENCODE portal](https://github.com/bborsari/epigenomics_uvic/wiki/3.1.-EN%E2%80%90TEx-ChIP%E2%80%90seq-data:-how-to-navigate-the-portal-and-run-the-chipnf-pipeline#21-how-to-navigate-the-encode-portal). And finally, we run:
+
 ```
 mkdir ATAC-seq
-```
-
-Download ENCODE ATAC-seq metadata from EN-TEx donor 2. To obtain the ATAC-seq ENCODE data we need to generate ATAC-seq peaks we'll follow the same procedure described in [How to navigate the ENCODE portal](https://github.com/bborsari/epigenomics_uvic/wiki/3.1.-EN%E2%80%90TEx-ChIP%E2%80%90seq-data:-how-to-navigate-the-portal-and-run-the-chipnf-pipeline#21-how-to-navigate-the-encode-portal). And finally, we run:
-
-```
 cd ATAC-seq
+
 ../bin/download.metadata.sh "https://www.encodeproject.org/metadata/?replicates.library.biosample.donor.uuid=d370683e-81e7-473f-8475-7716d027849b&status=released&status=submitted&status=in+progress&assay_slims=DNA+accessibility&assay_title=ATAC-seq&biosample_ontology.term_name=sigmoid+colon&biosample_ontology.term_name=stomach&type=Experiment"
 ```
 
-Explore the structure of the metadata file by having a look at the header and with awk find the field we are interested in
+Explore the structure of the metadata file by having a look at the header and, with awk find the field we are interested in
 
 ```
 head -1 metadata.tsv
@@ -52,14 +50,14 @@ Inside epigenomics_uvic/ATAC-seq create the folders analyses data/bigBed.files t
 mkdir -p analyses data/bigBed.files
 ```
 
-Parse the metadata.tsv file to retrieve bigBed ATAC-seq data: 
+Parse the metadata.tsv file to retrieve bigBed ATAC-seq data, get the columns: File_accession, Biosample_term_name and Experiment_target 
 
 ```
 grep -F ATAC-seq metadata.tsv |\
 grep -F "bigBed_narrowPeak" |\
 grep -F "pseudoreplicated_peaks" |\
 grep -F "GRCh38" | \
-awk 'BEGIN{FS=OFS="\t"}{print , 1, 3}' |        #With awk we select columns: File_accession, Biosample_term_name and Experiment_target\
+awk 'BEGIN{FS=OFS="\t"}{print $1, $11, $23}' |\
 sort -k2,2 -k1,1r |\
 sort -k2,2 -u > analyses/bigBed.peaks.ids.txt 
 ```
