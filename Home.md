@@ -385,12 +385,11 @@ sort -u analyses/peaks.analysis/regulatory.regions.peaks.sigmoid_colon.H3K27ac.b
 ### STOMACH
 
 ```
-sort -u analyses/peaks.analysis/regulatory.regions.peaks.stomach.H3K27ac.bed analyses/peaks.analysis/regulatory.regions.peaks.stomach.H3K4me1.bed > 
-analyses/peaks.analysis/regulatory.regions.peaks.stomach.bed 
+sort -u analyses/peaks.analysis/regulatory.regions.peaks.stomach.H3K27ac.bed analyses/peaks.analysis/regulatory.regions.peaks.stomach.H3K4me1.bed > analyses/peaks.analysis/regulatory.regions.peaks.stomach.bed 
 ```
 
 ```
-wc -l analyses/peaks.analysis/regulatory.regions.peaks.sigmoid_colon.bed | analyses/peaks.analysis/regulatory.regions.peaks.stomach.bed
+wc -l analyses/peaks.analysis/regulatory.regions.peaks.sigmoid_colon.bed analyses/peaks.analysis/regulatory.regions.peaks.stomach.bed
 ```
 we obtain: 
 
@@ -482,12 +481,12 @@ We get 4008 which matches with the number above
 ## 4. Focus on protein-coding genes located on chromosome 1. From the BED file of gene body coordinates that you generated here, prepare a tab-separated file called gene.starts.tsv which will store the name of the gene in the first column, and the start coordinate of the gene on the second column (REMEMBER: for genes located on the minus strand, the start coordinate will be at the 3'). Use the command below as a starting point:
 
 ```
-wc -l ../ATAC-Seq/annotation/gencode.v24.protein.coding.gene.body.bed 
+wc -l ../ATAC-seq/annotation/gencode.v24.protein.coding.gene.body.bed 
 
 
-awk 'BEGIN{FS=OFS="\t"} $1=="chr1" {if ($6=="+"){start=$2} else {start=$3}; print $4, start}' ../ATAC-Seq/annotation/gencode.v24.protein.coding.gene.body.bed | head
+awk 'BEGIN{FS=OFS="\t"} $1=="chr1" {if ($6=="+"){start=$2} else {start=$3}; print $4, start}' ../ATAC-seq/annotation/gencode.v24.protein.coding.gene.body.bed | head
 
-awk 'BEGIN{FS=OFS="\t"} $1=="chr1" {if ($6=="+"){start=$2} else {start=$3}; print $4, start}' ../ATAC-Seq/annotation/gencode.v24.protein.coding.gene.body.bed > gene.starts.tsv
+awk 'BEGIN{FS=OFS="\t"} $1=="chr1" {if ($6=="+"){start=$2} else {start=$3}; print $4, start}' ../ATAC-seq/annotation/gencode.v24.protein.coding.gene.body.bed > gene.starts.tsv
 ```
 
 
