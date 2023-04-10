@@ -91,7 +91,8 @@ for file_type in bigBed; do
   while read filename original_md5sum; do
     md5sum data/"$file_type".files/"$filename"."$file_type" |\
     awk -v filename="$filename" -v original_md5sum="$original_md5sum" 'BEGIN{FS=" "; OFS="\t"}{print filename, original_md5sum, $1}' 
-  done > data/"$file_type".files/md5sum.txt
+  done > tmp 
+  mv tmp data/"$file_type".files/md5sum.txt
 
   # make sure there are no files for which original and computed MD5 hashes differ
   awk '$2 != $3' data/"$file_type".files/md5sum.txt
@@ -290,7 +291,8 @@ for file_type in bigBed; do
   while read filename original_md5sum; do 
     md5sum data/"$file_type".files/"$filename"."$file_type" |
     awk -v filename="$filename" -v original_md5sum="$original_md5sum" 'BEGIN{FS=" "; OFS="\t"}{print filename, original_md5sum, $1}' 
-  done > data/"$file_type".files/md5sum.txt
+  done > tmp 
+  mv tmp data/"$file_type".files/md5sum.txt
 
   # make sure there are no files for which original and computed MD5 hashes differ
   awk '$2!=$3' data/"$file_type".files/md5sum.txt
