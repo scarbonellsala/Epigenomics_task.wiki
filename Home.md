@@ -483,11 +483,16 @@ We get 4008 which matches with the number above
 ```
 wc -l ../ATAC-seq/annotation/gencode.v24.protein.coding.gene.body.bed 
 
-
-awk 'BEGIN{FS=OFS="\t"} $1=="chr1" {if ($6=="+"){start=$2} else {start=$3}; print $4, start}' ../ATAC-seq/annotation/gencode.v24.protein.coding.gene.body.bed | head
-
 awk 'BEGIN{FS=OFS="\t"} $1=="chr1" {if ($6=="+"){start=$2} else {start=$3}; print $4, start}' ../ATAC-seq/annotation/gencode.v24.protein.coding.gene.body.bed > gene.starts.tsv
 ```
+
+And we check the file:
+
+```
+head gene.starts.tsv
+```
+
+<img width="1294" alt="head annotationtsv" src="https://user-images.githubusercontent.com/75372182/230951357-80ffff86-fc78-451c-850d-c7a41df0356f.png">
 
 
 ## 5. Download or copy this python script inside the epigenomics_uvic/bin folder. Have a look at the help page of this script to understand how it works: python ../bin/get.distance.py -h 
