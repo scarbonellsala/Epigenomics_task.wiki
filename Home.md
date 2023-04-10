@@ -194,6 +194,10 @@ Explore the files and count the number of peaks for each tissue
 ```
 head analyses/peaks.analysis/peaks.outside.genes.*.ATACseq.bed
 ```
+
+<img width="1200" alt="head_peaks ouside gens" src="https://user-images.githubusercontent.com/75372182/231000211-546eff59-91fe-4d7a-a165-efc2cd937d45.png">
+
+
 And to get the number of peaks outside genes:
 
 ```
