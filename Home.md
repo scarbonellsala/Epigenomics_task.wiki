@@ -123,7 +123,7 @@ Instead of downloading them again as we did [here](https://github.com/bborsari/e
 
 ```
 mkdir annotation
-cp /Users/scarbonell/Desktop/Epigenomics/epigenomics_uvic/ChIP-seq/annotation/{gencode.v24.protein.coding.non.redundant.TSS.bed,gencode.v24.protein.coding.gene.body.bed} /Users/scarbonell/Desktop/Epigenomics/epigenomics_uvic/ATAC-seq/annotation
+cp /Users/scarbonell/Desktop/Epigenomics/epigenomics_uvic/ChIP-seq/annotation/{gencode.v24.protein.coding.non.redundant.TSS.bed,gencode.v24.protein.coding.gene.body.bed} annotation
 ```
 
 Convert bigBed files of ATAC-seq peaks to BED files with the bigBedToBed command:
