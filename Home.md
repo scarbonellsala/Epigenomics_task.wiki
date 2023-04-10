@@ -367,7 +367,7 @@ Using head we inspect the obtained files:
 And we obtain peaks in the regulatory regions by tissue for each histone mark (H3K27ac and H3K4me1)
 
 ```
-wc -l analyses/peaks.analysis/regulatory.regions.peaks.H*.bed
+wc -l analyses/peaks.analysis/regulatory.regions.peaks.*.bed
 ```
 
 <img width="763" alt="regulatory_regions_peaks" src="https://user-images.githubusercontent.com/75372182/230790136-da5c0311-d1f0-464c-a4d6-f048f3cf81f9.png">
